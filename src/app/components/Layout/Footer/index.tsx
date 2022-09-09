@@ -1,10 +1,18 @@
-import React, { FC } from 'react';
-import styled from 'styled-components';
+// MAIN IMPORTS
+import React, { FC } from "react";
+import styled from "styled-components";
 
-const FooterStyles = styled.div``;
+/* +++++++++++++++++++++++++++++++++++++++++++
+  STYLED COMPONENTS
+  +++++++++++++++++++++++++++++++++++++++++++ */
+// COMPONENTS
+const Wrapper = styled.div``;
 
-const Footer: FC = () => {
-  return <FooterStyles>Footer</FooterStyles>;
+/* +++++++++++++++++++++++++++++++++++++++++++
+  MAIN COMPONENT
+  +++++++++++++++++++++++++++++++++++++++++++ */
+const Main: FC = () => {
+  return <Wrapper>Footer</Wrapper>;
 };
 
-export default Footer;
+export default Main;
