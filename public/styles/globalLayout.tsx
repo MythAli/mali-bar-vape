@@ -5,8 +5,12 @@ const GlobalStyle = createGlobalStyle`
 html,
 body {
   width: 100%;
+  /* width: 100vw;
+  min-width: 100vw; */
   box-sizing: border-box;
   overflow-x: hidden;
+  font-size: 10px;
+  font-family: 'Didact Gothic', sans-serif;
 }
 
 a {
@@ -20,7 +24,13 @@ a {
   margin: 0;
 }
 
-:root {}
+:root {
+  --main-black: hsl(240, 7%, 5%);
+  --main-white: hsl(0, 0%, 100%);
+
+  --nav-1-bg-color: var(--main-black);
+  --nav-1-text-color: var(--main-white);
+}
 `;
 
 const GlobalLayout: FC = ({ children }) => {

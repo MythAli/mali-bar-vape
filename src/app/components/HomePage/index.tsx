@@ -1,10 +1,18 @@
-import React, { FC } from 'react';
-import styled from 'styled-components';
+// MAIN IMPORTS
+import React, { FC } from "react";
+import styled from "styled-components";
 
-const HomePageStyles = styled.div``;
+/* +++++++++++++++++++++++++++++++++++++++++++
+  STYLED COMPONENTS
+  +++++++++++++++++++++++++++++++++++++++++++ */
+// COMPONENTS
+const Wrapper = styled.div``;
 
-const HomePage: FC = () => {
-  return <HomePageStyles>index</HomePageStyles>;
+/* +++++++++++++++++++++++++++++++++++++++++++
+  MAIN COMPONENT
+  +++++++++++++++++++++++++++++++++++++++++++ */
+const Main: FC = () => {
+  return <Wrapper>index</Wrapper>;
 };
 
-export default HomePage;
+export default Main;

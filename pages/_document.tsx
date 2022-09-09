@@ -1,4 +1,4 @@
-import "regenerator-runtime/runtime";
+import 'regenerator-runtime/runtime';
 import Document, {
   Html,
   Head,
@@ -6,16 +6,30 @@ import Document, {
   NextScript,
   DocumentContext,
   DocumentInitialProps,
-} from "next/document";
-import { ServerStyleSheet } from "styled-components";
+} from 'next/document';
+import { ServerStyleSheet } from 'styled-components';
 
 export default class MyDocument extends Document {
   render() {
     return (
-      <Html lang="en">
-        <Head></Head>
+      <Html lang='en'>
+        <Head>
+          {/* +++++++++++++++++++++++++++++++++++++++++++
+            FONTS
+            +++++++++++++++++++++++++++++++++++++++++++ */}
+          <link rel='preconnect' href='https://fonts.googleapis.com' />
+          <link
+            rel='preconnect'
+            href='https://fonts.gstatic.com'
+            crossOrigin='true'
+          />
+          <link
+            href='https://fonts.googleapis.com/css2?family=Didact+Gothic&family=East+Sea+Dokdo&display=swap'
+            rel='stylesheet'
+          />
+        </Head>
         <body>
-          <div id="overlays"></div> {/* For using react portal */}
+          <div id='overlays'></div> {/* For using react portal */}
           <Main />
           <NextScript />
         </body>
@@ -24,7 +38,7 @@ export default class MyDocument extends Document {
   }
 
   static async getInitialProps(
-    ctx: DocumentContext
+    ctx: DocumentContext,
   ): Promise<DocumentInitialProps> {
     const sheet = new ServerStyleSheet();
     const originalRenderPage = ctx.renderPage;
@@ -32,8 +46,7 @@ export default class MyDocument extends Document {
     try {
       ctx.renderPage = () =>
         originalRenderPage({
-          enhanceApp: (App) => (props) =>
-            sheet.collectStyles(<App {...props} />),
+          enhanceApp: App => props => sheet.collectStyles(<App {...props} />),
         });
 
       const initialProps = await Document.getInitialProps(ctx);

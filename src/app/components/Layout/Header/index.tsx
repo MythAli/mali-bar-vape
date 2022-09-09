@@ -1,10 +1,25 @@
-import React, { FC } from "react";
-import styled from "styled-components";
+// MAIN IMPORTS
+import React, { FC } from 'react';
+import styled from 'styled-components';
 
-const HeaderStyles = styled.div``;
+// FUNCTION COMPONENTS IMPORTS
+import Header1 from './Header1';
 
-const Header: FC = () => {
-  return <HeaderStyles>Header</HeaderStyles>;
+/* +++++++++++++++++++++++++++++++++++++++++++
+  STYLED COMPONENTS
+  +++++++++++++++++++++++++++++++++++++++++++ */
+// COMPONENTS
+const Wrapper = styled.div``;
+
+/* +++++++++++++++++++++++++++++++++++++++++++
+  MAIN COMPONENT
+  +++++++++++++++++++++++++++++++++++++++++++ */
+const Main: FC = () => {
+  return (
+    <Wrapper>
+      <Header1 className='header-1' />
+    </Wrapper>
+  );
 };
 
-export default Header;
+export default Main;

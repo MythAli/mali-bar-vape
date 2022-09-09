@@ -1,17 +1,30 @@
-import 'regenerator-runtime/runtime';
-import type { NextPage } from 'next';
-import styled from 'styled-components';
+// MAIN IMPORTS
+import "regenerator-runtime/runtime";
+import type { NextPage } from "next";
+import styled from "styled-components";
 
-import HomePage from '../src/app/components/HomePage';
+// FUNCTION COMPONENTS IMPORTS
+import HomePage from "../src/app/components/HomePage";
 
-const HomeStyle = styled.div``;
+/* +++++++++++++++++++++++++++++++++++++++++++
+  STYLED COMPONENTS
+  +++++++++++++++++++++++++++++++++++++++++++ */
+// COMPONENTS
+const Wrapper = styled.div``;
 
-const Home: NextPage = () => {
+/* +++++++++++++++++++++++++++++++++++++++++++
+  TEMPORARY DEMO DATA
+  +++++++++++++++++++++++++++++++++++++++++++ */
+
+/* +++++++++++++++++++++++++++++++++++++++++++
+  PAGE COMPONENT
+  +++++++++++++++++++++++++++++++++++++++++++ */
+const Main: NextPage = () => {
   return (
-    <HomeStyle>
+    <Wrapper>
       <HomePage />
-    </HomeStyle>
+    </Wrapper>
   );
 };
 
-export default Home;
+export default Main;
