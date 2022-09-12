@@ -1,6 +1,5 @@
 // MAIN IMPORTS
 import React, { FC } from 'react';
-import Link from 'next/link';
 import styled from 'styled-components';
 
 /* +++++++++++++++++++++++++++++++++++++++++++
@@ -17,7 +16,7 @@ const Wrapper = styled.div`
   .warning {
     margin-right: auto;
     text-align: center;
-    font-size: clamp(1.12rem, 1.8vw, 1.44rem);
+    font-size: clamp(1.12rem, 1.8vw, 1.84rem);
   }
 `;
 

@@ -30,6 +30,8 @@ a {
 
   --nav-1-bg-color: var(--main-black);
   --nav-1-text-color: var(--main-white);
+  --nav-2-bg-color: var(--main-white);
+  --nav-2-text-color: var(--main-black);
 }
 `;
 

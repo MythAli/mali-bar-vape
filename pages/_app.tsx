@@ -16,8 +16,8 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
         <meta name='author' content='Ali Dalloul' />
         <meta name='keywords' content='HTML, CSS, JavaScript' />
         <meta name='viewport' content='width=device-width, initial-scale=1.0' />
-        <meta name='description' content='Vape Cave WebPage' />
-        <title>Vape Cave</title>
+        <meta name='description' content='Mali Bar Vape WebPage' />
+        <title>Mali Bar Vape</title>
       </Head>
       <GlobalLayout>
         <Header />
