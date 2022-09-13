@@ -20,9 +20,9 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
         <title>Mali Bar Vape</title>
       </Head>
       <GlobalLayout>
-        <Header />
+        {/* <Header /> */}
         <Component {...pageProps} />
-        <Footer />
+        {/* <Footer /> */}
       </GlobalLayout>
     </Fragment>
   );
