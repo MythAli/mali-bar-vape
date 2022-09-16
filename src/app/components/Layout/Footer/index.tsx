@@ -1,18 +1,60 @@
 // MAIN IMPORTS
-import React, { FC } from "react";
-import styled from "styled-components";
+import React, { FC } from 'react';
+import styled from 'styled-components';
+import Image from 'next/image';
+import { defaultLoader as imageLoader } from '../../../utils/imageLoaders';
 
 /* +++++++++++++++++++++++++++++++++++++++++++
   STYLED COMPONENTS
   +++++++++++++++++++++++++++++++++++++++++++ */
 // COMPONENTS
-const Wrapper = styled.div``;
+const Wrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 3rem;
+  padding-top: 1rem;
+  /* border-top: 3px double var(--main-black); */
+
+  p {
+    font-size: 1.8rem;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  @media (min-width: 750px) {
+      flex-direction: row;
+      justify-content: space-around;
+    }
+`;
+
+const Logo = styled.div`
+  position: relative;
+  aspect-ratio: 490 / 547;
+  /* width: clamp(8rem, 25vw, 12rem); */
+  width: 6rem;
+  margin-bottom: 1rem;
+`;
 
 /* +++++++++++++++++++++++++++++++++++++++++++
   MAIN COMPONENT
   +++++++++++++++++++++++++++++++++++++++++++ */
 const Main: FC = () => {
-  return <Wrapper>Footer</Wrapper>;
+  return (
+    <Wrapper>
+      <Logo>
+        <Image
+          loader={imageLoader}
+          src='logo/main-black.png'
+          alt='Logo'
+          layout='fill'
+          sizes='6rem'
+        />
+      </Logo>
+      <p>Copyright © 2022 MALIBAR. All rights reserved.</p>
+    </Wrapper>
+  );
 };
 
 export default Main;

@@ -1,6 +1,11 @@
 /* +++++++++++++++++++++++++++++++++++++++++++
   GLOBAL MODELS
   +++++++++++++++++++++++++++++++++++++++++++ */
+// LINK ELEMENTS
+export type LinkElementsProps = {
+  label: string;
+  path: string;
+};
 
 /* +++++++++++++++++++++++++++++++++++++++++++
   CUSTOM HOOKS MODELS 

@@ -1,28 +1,31 @@
 import { keyframes } from 'styled-components';
 
+/* +++++++++++++++++++++++++++++++++++++++++++
+  NOTES:
+  +++++++++++++++++++++++++++++++++++++++++++ */
+/* When using keythese wiht CSSTransition, define an animation timing object with "enter" and "exit" time props like shown below:
+const modelAnimationTiming = {
+  enter: 400,
+  exit: 400,
+};
+
+Then pass it to the CSSTransition like this <CSSTransition timeout={animationTiming} />, and use those values in the classes (could be name whatever) "ModalHeaderOpen", "ModalHeaderClosed"
+*/
+
 export const openModal = keyframes`
     0% {
-      opacity: 0;
-      transform: translateY(-10rem);
+      transform: translateX(100vw);
     }
     100% {
-      opacity: 1;
-      transform: translateY(0);
+      transform: translateX(0);
     }
 `;
 
 export const closeModal = keyframes`
     0% {
-      opacity: 1;
-      transform: translateY(0);
+      transform: translateX(0);
     }
     100% {
-      opacity: 0;
-      transform: translateY(-10rem);
+      transform: translateX(100vw);
     }
 `;
-
-export const modlAnimationTiming = {
-  enter: 600,
-  exit: 500,
-};
