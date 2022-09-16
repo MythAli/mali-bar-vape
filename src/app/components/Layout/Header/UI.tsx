@@ -8,7 +8,7 @@ const HamburgerIconStyle = styled.div.attrs<{ showMenu: boolean }>(
     };
   },
 )<{ showMenu: boolean }>`
-  --icon-height: clamp(1.3rem, 5vw, 1.5rem);
+  --icon-height: 2rem;
 
   position: relative;
   aspect-ratio: 22 / 20;
