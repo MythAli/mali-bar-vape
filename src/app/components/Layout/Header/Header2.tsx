@@ -5,6 +5,13 @@ import styled from 'styled-components';
 import Image from 'next/image';
 import { defaultLoader as imageLoader } from '../../../utils/imageLoaders';
 import { IoIosArrowDown } from 'react-icons/io';
+import { useDispatch, useSelector } from 'react-redux';
+
+// SLIDER STATE REDUCER
+import {
+  setSliderState,
+  selectSliderState,
+} from '../../../../store/sliderSlice';
 
 // FUNCTION COMPONENTS IMPORTS
 import { HamburgerIconDefault as HamburgerIcon } from './UI';
@@ -17,15 +24,15 @@ import { menuItems } from '../../../../static';
   +++++++++++++++++++++++++++++++++++++++++++ */
 
 // COMPONENTS
-const Wrapper = styled.div.attrs<{ hei: number }>(({ hei }) => {
+const Wrapper = styled.div.attrs<{ hei: number, heiMedia320:number }>(({ hei, heiMedia320 }) => {
   return {
     hei,
+    heiMedia320
   };
-})<{ hei: number }>`
+})<{ hei: number, heiMedia320:number }>`
   position: relative;
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
   width: 100%;
   font-weight: 800;
   padding: 1rem;
@@ -33,6 +40,7 @@ const Wrapper = styled.div.attrs<{ hei: number }>(({ hei }) => {
   background-color: var(--nav-2-bg-color);
   height: ${({ hei }) => `${hei}rem`};
   max-height: ${({ hei }) => `${hei}rem`};
+  z-index: 100;
 
   .hamburger-icon {
     margin-left: auto;
@@ -40,6 +48,16 @@ const Wrapper = styled.div.attrs<{ hei: number }>(({ hei }) => {
     @media (min-width: 1000px) {
       display: none;
     }
+    @media (max-width: 320px) {
+      margin: auto;
+    }
+  }
+
+  @media (max-width: 320px) {
+    flex-direction: column;
+    justify-content: space-between;
+    height: ${({ heiMedia320 }) => `${heiMedia320}rem`};
+    max-height: ${({ heiMedia320 }) => `${heiMedia320}rem`};
   }
 `;
 
@@ -108,7 +126,7 @@ const MenuItem = styled.div.attrs<{ count: number }>(({ count }) => {
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 1.4rem;
+    font-size: 1.7rem;
     position: relative;
   }
 
@@ -120,12 +138,12 @@ const MenuItem = styled.div.attrs<{ count: number }>(({ count }) => {
     height: 0rem;
     background-color: rgb(245, 245, 245);
     position: absolute;
-    top: 5rem;
+    top: 6rem;
     left: 0;
     right: 0;
     overflow: hidden;
     transition: height 1000ms ease;
-    z-index: 100;
+    z-index: 90;
 
     a {
       display: flex;
@@ -175,12 +193,18 @@ const { data: menuItemsData } = menuItems;
   +++++++++++++++++++++++++++++++++++++++++++ */
 const Main: FC<{
   className: string;
-  showMenu: boolean;
-  onToggleClick: () => void;
-  hei: number
-}> = ({ className, showMenu, onToggleClick, hei }) => {
+  hei: number;
+  heiMedia320: number;
+}> = ({ className, hei, heiMedia320 }) => {
+  const showMenu = useSelector(selectSliderState);
+  const dispatch = useDispatch();
+
+  const toggleMenuHandler = (): void => {
+    dispatch(setSliderState(!showMenu));
+  };
+
   return (
-    <Wrapper className={className} hei={hei}>
+    <Wrapper className={className} hei={hei} heiMedia320={heiMedia320}>
       <Link href='/'>
         <Logodiv>
           <Logo>
@@ -229,7 +253,7 @@ const Main: FC<{
       <HamburgerIcon
         className='hamburger-icon'
         showMenu={showMenu}
-        onClick={onToggleClick}
+        onClick={toggleMenuHandler}
       />
     </Wrapper>
   );

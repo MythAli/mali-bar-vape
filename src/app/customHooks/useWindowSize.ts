@@ -1,7 +1,12 @@
+// MAIN IMPORTS
 import { useState, useEffect } from 'react';
 
+// TS TYPES IMPORTS
 import type { WindowSize } from '../../common/types';
 
+/* +++++++++++++++++++++++++++++++++++++++++++
+  MAIN HOOK FUNCTION
+  +++++++++++++++++++++++++++++++++++++++++++ */
 function useWindowSize() {
   const [windowSize, setWindowSize] = useState<WindowSize>({
     width: 0,

@@ -1,3 +1,4 @@
+// MAIN IMPORTS
 import 'regenerator-runtime/runtime';
 import Document, {
   Html,
@@ -9,6 +10,9 @@ import Document, {
 } from 'next/document';
 import { ServerStyleSheet } from 'styled-components';
 
+/* +++++++++++++++++++++++++++++++++++++++++++
+  MAIN EXPORT
+  +++++++++++++++++++++++++++++++++++++++++++ */
 export default class MyDocument extends Document {
   render() {
     return (

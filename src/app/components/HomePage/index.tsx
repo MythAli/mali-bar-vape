@@ -1,38 +1,55 @@
 // MAIN IMPORTS
-import React, { FC } from 'react';
+import React, { FC, useEffect, useState } from 'react';
 import styled from 'styled-components';
-import Image from 'next/image';
-import { defaultLoader as imageLoader } from '../../utils/imageLoaders';
+
+// FUNCTION COMPONENTS IMPORTS
+import SliderImage from './SliderImage';
+import ComingSoon from './ComingSoon';
+
+// TS TYPES IMPORTS
+import { SliderImageProps } from '../../../common/types';
 
 /* +++++++++++++++++++++++++++++++++++++++++++
   STYLED COMPONENTS
   +++++++++++++++++++++++++++++++++++++++++++ */
 // COMPONENTS
-const Wrapper = styled.div``;
-
-const Logo = styled.div`
+const Wrapper = styled.div`
   position: relative;
-  aspect-ratio: 5472 / 3648;
-  /* width: clamp(8rem, 25vw, 12rem); */
-  width: 100vw;
-  cursor: pointer;
 `;
 
 /* +++++++++++++++++++++++++++++++++++++++++++
   MAIN COMPONENT
   +++++++++++++++++++++++++++++++++++++++++++ */
 const Main: FC = () => {
+  const [imageID, setImageID] = useState(0);
+
+  const images: SliderImageProps[] = [
+    {
+      src: `homePage/1.jpg`,
+      alt: 'Store Picture',
+      showImage: imageID === 0,
+    },
+    {
+      src: `homePage/2.jpg`,
+      alt: 'Store Picture',
+      showImage: imageID === 1,
+    },
+  ];
+
+  useEffect(() => {
+    const slideInterval = setInterval(() => {
+      setImageID(imageID => (imageID + 1) % 2);
+    }, 5000);
+
+    return () => clearInterval(slideInterval);
+  }, []);
+
   return (
     <Wrapper>
-      <Logo>
-        <Image
-          loader={imageLoader}
-          src='homePage/1.jpg'
-          alt='Shop Image'
-          layout='fill'
-          sizes='8rem'
-        />
-      </Logo>
+      {images.map((image, i) => (
+        <SliderImage img={image} key={i} index={i} />
+      ))}
+      <ComingSoon />
     </Wrapper>
   );
 };

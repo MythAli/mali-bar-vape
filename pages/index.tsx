@@ -1,10 +1,10 @@
 // MAIN IMPORTS
-import "regenerator-runtime/runtime";
-import type { NextPage } from "next";
-import styled from "styled-components";
+import 'regenerator-runtime/runtime';
+import type { NextPage } from 'next';
+import styled from 'styled-components';
 
 // FUNCTION COMPONENTS IMPORTS
-import HomePage from "../src/app/components/HomePage";
+import HomePage from '../src/app/components/HomePage';
 
 /* +++++++++++++++++++++++++++++++++++++++++++
   STYLED COMPONENTS
