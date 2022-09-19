@@ -21,7 +21,7 @@ const Wrapper = styled.div`
 const Main: NextPage = () => {
   return (
     <Wrapper>
-      <h1>We're sorry, something went wrong :(</h1>
+      <h1>We&apos;re sorry, something went wrong :(</h1>
     </Wrapper>
   );
 };
