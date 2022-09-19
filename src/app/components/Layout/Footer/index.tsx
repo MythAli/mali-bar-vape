@@ -13,14 +13,17 @@ const Wrapper = styled.div`
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  margin-top: 3rem;
-  padding-top: 1rem;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+  background-color: var(--main-black);
+  color: var(--main-white);
   /* border-top: 3px double var(--main-black); */
 
   p {
     font-size: 1.8rem;
     font-weight: 800;
     text-align: center;
+    padding-top: 2rem;
   }
 
   @media (min-width: 750px) {
@@ -46,7 +49,7 @@ const Main: FC = () => {
       <Logo>
         <Image
           loader={imageLoader}
-          src='logo/main-black.png'
+          src='logo/main-white.png'
           alt='Logo'
           layout='fill'
           sizes='6rem'

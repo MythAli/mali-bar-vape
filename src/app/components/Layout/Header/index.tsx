@@ -1,22 +1,35 @@
 // MAIN IMPORTS
-import React, { FC, useState, useRef } from 'react';
+import React, { FC, useRef } from 'react';
 import styled from 'styled-components';
 import { CSSTransition } from 'react-transition-group';
+import { useSelector } from 'react-redux';
+
+// SLIDER STATE REDUCER
+import { selectSliderState } from '../../../../store/sliderSlice';
 
 // FUNCTION COMPONENTS IMPORTS
 import Header1 from './Header1';
 import Header2 from './Header2';
+import Header3 from './Header3';
 import SlideInHeader from './SlideInHeader';
 
 // CSS CHUNKS IMPORTS
 import {
-  openModal,
-  closeModal,
+  openModalRight,
+  closeModalRight,
 } from './../../../../../public/styles/keyframes';
 
 /* +++++++++++++++++++++++++++++++++++++++++++
-  Global Script
+  GLOBAL SCRIPT
   +++++++++++++++++++++++++++++++++++++++++++ */
+export const header1Height = 5; /* rem */
+export const header2Height = 11; /* rem */
+export const header2Media320Height = 18; /* rem */
+export const header3Height = 5.65; /* rem */
+export const header3Media320Height = 17.25; /* rem */
+export const slideInHeaderTop = header1Height + header2Height + header3Height;
+export const slideInHeaderMedia320Top =
+  header1Height + header2Media320Height + header3Media320Height;
 const animationTiming = {
   enter: 400,
   exit: 400,
@@ -26,27 +39,41 @@ const animationTiming = {
   STYLED COMPONENTS
   +++++++++++++++++++++++++++++++++++++++++++ */
 // COMPONENTS
-const Wrapper = styled.div.attrs<{ tp: number }>(({ tp }) => {
-  return {
-    tp,
-  };
-})<{ tp: number }>`
+const Wrapper = styled.div.attrs<{ tp: number; tpMedia320: number }>(
+  ({ tp, tpMedia320 }) => {
+    return {
+      tp,
+      tpMedia320,
+    };
+  },
+)<{ tp: number; tpMedia320: number }>`
   .transition-wrapper {
-    position: absolute;
+    height: 100vh;
+    width: 100vw;
+    position: fixed;
     top: ${({ tp }) => `${tp}rem`}; /* Heights of Header1 + Header2 */
     left: 0;
     right: 0;
     bottom: 0;
+    float: none;
     z-index: 100;
     background-color: var(--main-white);
+    transform: translateX(0);
+    /* overflow-y: auto; */
+
+    @media (max-width: 320px) {
+      top: ${({ tpMedia320 }) => `${tpMedia320}rem`};
+    }
   }
 
-  .ModalHeaderOpen {
-    animation: ${openModal} ${`${animationTiming.enter}ms`} ease-out forwards;
+  .slidein-header-open {
+    animation: ${openModalRight} ${`${animationTiming.enter}ms`} ease-out
+      forwards;
   }
 
-  .ModalHeaderClosed {
-    animation: ${closeModal} ${`${animationTiming.exit}ms`} ease-out forwards;
+  .slidein-header-close {
+    animation: ${closeModalRight} ${`${animationTiming.exit}ms`} ease-in
+      forwards;
   }
 
   @media (min-width: 1000px) {
@@ -57,31 +84,20 @@ const Wrapper = styled.div.attrs<{ tp: number }>(({ tp }) => {
 `;
 
 /* +++++++++++++++++++++++++++++++++++++++++++
-  Global Script
-  +++++++++++++++++++++++++++++++++++++++++++ */
-const Header1Height = 5; /* rem */
-const Header2Height = 11; /* rem */
-const SlideInHeaderTop = Header1Height + Header2Height;
-
-/* +++++++++++++++++++++++++++++++++++++++++++
   MAIN COMPONENT
   +++++++++++++++++++++++++++++++++++++++++++ */
 const Main: FC = () => {
-  const [showMenu, setShowMenu] = useState(false);
-
-  const toggleMenuHandler = (): void => {
-    setShowMenu(current => !current);
-  };
+  const showMenu = useSelector(selectSliderState);
 
   const transitionRef = useRef(null); /* To get rid of the DomMode error */
   return (
-    <Wrapper tp={SlideInHeaderTop}>
-      <Header1 className='header-1' hei={Header1Height} />
-      <Header2
-        className='header-2'
-        showMenu={showMenu}
-        onToggleClick={toggleMenuHandler}
-        hei={Header2Height}
+    <Wrapper tp={slideInHeaderTop} tpMedia320={slideInHeaderMedia320Top}>
+      <Header1 className='header-1' hei={header1Height} />
+      <Header2 className='header-2' hei={header2Height} heiMedia320={header2Media320Height} />
+      <Header3
+        className='header-3'
+        hei={header3Height}
+        heiMedia320={header3Media320Height}
       />
       <CSSTransition
         in={showMenu}
@@ -89,8 +105,8 @@ const Main: FC = () => {
         mountOnEnter
         unmountOnExit
         classNames={{
-          enterActive: 'ModalHeaderOpen',
-          exitActive: 'ModalHeaderClosed',
+          enterActive: 'slidein-header-open',
+          exitActive: 'slidein-header-close',
         }}
         nodeRef={transitionRef}
       >

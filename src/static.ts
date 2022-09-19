@@ -2,7 +2,7 @@
 import type { LinkElementsProps } from './common/types';
 
 /* +++++++++++++++++++++++++++++++++++++++++++
-  Menu ITEMS
+  MENU ITEMS
   +++++++++++++++++++++++++++++++++++++++++++ */
 export const menuItems: {
   category: LinkElementsProps;
@@ -30,5 +30,21 @@ export const menuItems: {
         { label: 'Report Counterfeit', path: 'report-counterfeit' },
       ],
     },
+  ],
+};
+
+/* +++++++++++++++++++++++++++++++++++++++++++
+  SECONDARY MENU ITEMS
+  +++++++++++++++++++++++++++++++++++++++++++ */
+
+export const secondaryMenuItems: {
+  category: LinkElementsProps;
+  data: LinkElementsProps[];
+} = {
+  category: { label: 'Secondary Menu', path: '' },
+  data: [
+    { label: 'About', path: 'about' },
+    { label: 'Contact', path: 'contact' },
+    { label: 'Licenses', path: 'licenses' },
   ],
 };

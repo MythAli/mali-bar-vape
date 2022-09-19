@@ -1,3 +1,4 @@
+// MAIN IMPORTS
 import { keyframes } from 'styled-components';
 
 /* +++++++++++++++++++++++++++++++++++++++++++
@@ -12,20 +13,74 @@ const modelAnimationTiming = {
 Then pass it to the CSSTransition like this <CSSTransition timeout={animationTiming} />, and use those values in the classes (could be name whatever) "ModalHeaderOpen", "ModalHeaderClosed"
 */
 
-export const openModal = keyframes`
+/* +++++++++++++++++++++++++++++++++++++++++++
+  SLIDE IN HEADER KEYFRAMES
+  +++++++++++++++++++++++++++++++++++++++++++ */
+export const openModalRight = keyframes`
     0% {
       transform: translateX(100vw);
     }
     100% {
-      transform: translateX(0);
+      /* transform: translateX(0); */
     }
 `;
 
-export const closeModal = keyframes`
+export const closeModalRight = keyframes`
     0% {
-      transform: translateX(0);
+      /* transform: translateX(0); */
     }
     100% {
       transform: translateX(100vw);
+    }
+`;
+
+/* +++++++++++++++++++++++++++++++++++++++++++
+  AGE VERIFICATION KEYFRAMES
+  +++++++++++++++++++++++++++++++++++++++++++ */
+export const openModalTop = keyframes`
+    0% {
+      transform: translate(-50%,-10rem);
+      opacity: 0;
+    }
+    100% {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+`;
+
+export const closeModalTop = keyframes`
+    0% {
+      transform: translate(-50%,0);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(-50%, -10rem);
+      opacity: 0;
+    }
+`;
+
+export const animationTimingTop = {
+  enter: 800,
+  exit: 800,
+};
+
+/* +++++++++++++++++++++++++++++++++++++++++++
+  AGE VERIFICATION COVER FADING KEYFRAMES
+  +++++++++++++++++++++++++++++++++++++++++++ */
+export const FadeIn = keyframes`
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 0.5;
+    }
+`;
+
+export const FadeOut = keyframes`
+    0% {
+      opacity: 0.5;
+    }
+    100% {
+      opacity: 0;
     }
 `;

@@ -1,6 +1,11 @@
+// MAIN IMPORTS
 import React, { FC } from 'react';
 import styled, { css } from 'styled-components';
 
+/* +++++++++++++++++++++++++++++++++++++++++++
+  HAMBURGER ICON
+  +++++++++++++++++++++++++++++++++++++++++++ */
+// STYLED COMPONENTS
 const HamburgerIconStyle = styled.div.attrs<{ showMenu: boolean }>(
   ({ showMenu }) => {
     return {
@@ -64,6 +69,7 @@ const HamburgerIconStyle = styled.div.attrs<{ showMenu: boolean }>(
   }
 `;
 
+// FUNCTION COMPONENT
 export const HamburgerIconDefault: FC<{
   className?: string;
   showMenu?: boolean;

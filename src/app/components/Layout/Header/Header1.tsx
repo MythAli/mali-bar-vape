@@ -19,6 +19,7 @@ const Wrapper = styled.div.attrs<{ hei: number }>(({ hei }) => {
   background-color: var(--nav-1-bg-color);
   height: ${({ hei }) => `${hei}rem`};
   max-height: ${({ hei }) => `${hei}rem`};
+  z-index: 100;
 
   .warning {
     margin: auto;
