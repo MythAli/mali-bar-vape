@@ -2,8 +2,10 @@
 import { FC } from 'react';
 import styled from 'styled-components';
 
-/*>> Styled Components */
-// Components
+/* +++++++++++++++++++++++++++++++++++++++++++
+  STYLED COMPONENTS
+  +++++++++++++++++++++++++++++++++++++++++++ */
+// COMPONENTS
 const Wrapper = styled.div`
   width: 100%;
   height: clamp(10rem, 30vw, 18rem);
@@ -34,9 +36,9 @@ const Wrapper = styled.div`
   }
 `;
 
-/*<< Styled Components */
-
-/*>> Main Component */
+/* +++++++++++++++++++++++++++++++++++++++++++
+  MAIN COMPONENT
+  +++++++++++++++++++++++++++++++++++++++++++ */
 const Main: FC = () => {
   return (
     <Wrapper>
@@ -44,7 +46,5 @@ const Main: FC = () => {
     </Wrapper>
   );
 };
-
-/*<< Main Component */
 
 export default Main;

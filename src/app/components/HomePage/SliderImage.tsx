@@ -1,6 +1,6 @@
 // MAIN IMPORTS
 import { FC } from 'react';
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 import Image from 'next/image';
 import { defaultLoader as imageLoader } from '../../utils/imageLoaders';
 import { animated, config, useSpring } from '@react-spring/web';
@@ -15,16 +15,9 @@ const ImageDiv = styled.div.attrs<{ index: number }>(({ index }) => ({
   index,
 }))<{ index: number }>`
   position: ${({ index }) => (index === 1 ? 'relative' : 'absolute')};
-  /* aspect-ratio: 5472 / 3648; */
-  /* width: clamp(8rem, 25vw, 12rem); */
   height: 100vh;
   width: 100vw;
   cursor: pointer;
-
-  img {
-    object-fit: cover;
-    object-position: 53% 50%;
-  }
 `;
 
 /* +++++++++++++++++++++++++++++++++++++++++++
@@ -47,19 +40,13 @@ const SliderImage: FC<{
     <animated.div style={spring}>
       <ImageDiv index={index}>
         <Image
-          // 5472 × 3648
-          // 2736 × 1824
-          // 1368 × 912
-          // 684 × 456
-          // 342 × 228
-          // 171 × 114
           loader={imageLoader}
           src={src}
           alt={alt}
           layout='fill'
-          // sizes='100vw'
-          // width={171}
-          // height={114}
+          objectFit='cover'
+          objectPosition={'53% 50%'}
+          priority
         />
       </ImageDiv>
     </animated.div>
