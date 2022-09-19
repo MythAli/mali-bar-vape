@@ -58,7 +58,7 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
 
   return (
     <Fragment>
-      {/* <Head>
+      <Head>
         <meta charSet='UTF-8' />
         <meta name='author' content='Ali Dalloul' />
         <meta name='keywords' content='HTML, CSS, JavaScript' />
@@ -100,7 +100,7 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
           <Component {...pageProps} />
           <Footer />
         </GlobalLayout>
-      </ThemeProvider> */}
+      </ThemeProvider>
     </Fragment>
   );
 };
