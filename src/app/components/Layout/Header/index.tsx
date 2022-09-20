@@ -50,7 +50,7 @@ const Wrapper = styled.div.attrs<{ tp: number; tpMedia320: number }>(
   .transition-wrapper {
     height: 100vh;
     width: 100vw;
-    position: fixed;
+    position: absolute;
     top: ${({ tp }) => `${tp}rem`}; /* Heights of Header1 + Header2 */
     left: 0;
     right: 0;
