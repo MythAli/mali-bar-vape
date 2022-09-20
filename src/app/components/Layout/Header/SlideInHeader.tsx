@@ -23,8 +23,8 @@ const List = styled.div`
     display: flex;
     align-items: center;
     width: 100%;
-    font-size: 2rem;
-    padding: 0.8rem 0;
+    font-size: 1.6rem;
+    padding: 1.2rem 0;
     cursor: pointer;
   }
 
@@ -48,13 +48,15 @@ const List = styled.div`
   }
 
   .menu-dropdown {
-    height: 0;
-    overflow: hidden;
-    transition: height 1000ms ease;
+    @media (pointer: fine) {
+      height: 0;
+      overflow: hidden;
+      transition: height 1000ms ease;
+    }
     .item-sub-title {
       font-size: 1.4rem;
       display: block;
-      padding: 0.5rem 1rem;
+      padding: 0.9rem 2rem;
       cursor: pointer;
 
       &:hover {
@@ -69,12 +71,22 @@ const DropDownItem = styled.div.attrs<{ count: number }>(({ count }) => {
     count,
   };
 })<{ count: number }>`
-  .item-title:hover + .menu-dropdown,
-  .menu-dropdown:hover {
-    height: ${({ count }) => `${2.8 * count}rem`};
+  @media (hover: hover) and (pointer: fine) {
+    .item-title:hover + .menu-dropdown,
+    .menu-dropdown:hover {
+      height: ${({ count }) => `${2.8 * count + 1.6}rem`};
+      // 1.6 for spacing the bottom
+    }
   }
 
-  &:hover {
+  @media not (poiner: fine) {
+    .menu-dropdown {
+      height: ${({ count }) => `${2.8 * count + 1.6}rem`};
+      // 1.6 for spacing the bottom
+    }
+  }
+
+  .item-sub-title &:hover {
     .item-title::after {
       width: 2rem;
     }
