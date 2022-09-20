@@ -1,5 +1,5 @@
 // MAIN IMPORTS
-import { FC } from 'react';
+import { FC, memo } from 'react';
 import styled from 'styled-components';
 import Image from 'next/image';
 import { defaultLoader as imageLoader } from '../../utils/imageLoaders';
@@ -53,4 +53,4 @@ const SliderImage: FC<{
   );
 };
 
-export default SliderImage;
+export default memo(SliderImage);
