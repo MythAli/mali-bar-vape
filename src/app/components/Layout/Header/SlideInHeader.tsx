@@ -1,5 +1,5 @@
 // MAIN IMPORTS
-import { FC, Fragment } from 'react';
+import { FC, Fragment, memo } from 'react';
 import Link from 'next/link';
 import styled from 'styled-components';
 import { IoIosArrowDown } from 'react-icons/io';
@@ -135,4 +135,4 @@ const Main: FC = () => {
   );
 };
 
-export default Main;
+export default memo(Main);

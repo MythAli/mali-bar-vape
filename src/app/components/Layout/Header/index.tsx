@@ -1,5 +1,5 @@
 // MAIN IMPORTS
-import React, { FC, useRef } from 'react';
+import { FC, useRef, memo } from 'react';
 import styled from 'styled-components';
 import { CSSTransition } from 'react-transition-group';
 import { useSelector } from 'react-redux';
@@ -121,4 +121,4 @@ const Main: FC = () => {
   );
 };
 
-export default Main;
+export default memo(Main);

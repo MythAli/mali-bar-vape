@@ -1,5 +1,5 @@
 // MAIN IMPORTS
-import React, { FC } from 'react';
+import { FC, memo } from 'react';
 import Link from 'next/link';
 import styled from 'styled-components';
 
@@ -81,4 +81,4 @@ const Main: FC<{ className: string; hei: number; heiMedia320: number }> = ({
   );
 };
 
-export default Main;
+export default memo(Main);

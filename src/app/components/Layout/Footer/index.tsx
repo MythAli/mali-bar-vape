@@ -1,5 +1,5 @@
 // MAIN IMPORTS
-import React, { FC } from 'react';
+import React, { FC, memo } from 'react';
 import styled from 'styled-components';
 import Image from 'next/image';
 import { defaultLoader as imageLoader } from '../../../utils/imageLoaders';
@@ -60,4 +60,4 @@ const Main: FC = () => {
   );
 };
 
-export default Main;
+export default memo(Main);

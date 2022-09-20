@@ -1,5 +1,5 @@
 // MAIN IMPORTS
-import React, { FC, useEffect, useState } from 'react';
+import React, { FC, useEffect, useState, memo } from 'react';
 import styled from 'styled-components';
 
 // FUNCTION COMPONENTS IMPORTS
@@ -54,4 +54,4 @@ const Main: FC = () => {
   );
 };
 
-export default Main;
+export default memo(Main);

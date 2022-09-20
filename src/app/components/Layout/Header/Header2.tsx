@@ -1,5 +1,5 @@
 // MAIN IMPORTS
-import React, { FC, Fragment } from 'react';
+import { FC, Fragment, memo } from 'react';
 import Link from 'next/link';
 import styled from 'styled-components';
 import Image from 'next/image';
@@ -259,4 +259,4 @@ const Main: FC<{
   );
 };
 
-export default Main;
+export default memo(Main);

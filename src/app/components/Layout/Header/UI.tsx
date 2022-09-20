@@ -1,5 +1,5 @@
 // MAIN IMPORTS
-import React, { FC } from 'react';
+import { FC, memo } from 'react';
 import styled, { css } from 'styled-components';
 
 /* +++++++++++++++++++++++++++++++++++++++++++
@@ -74,7 +74,7 @@ export const HamburgerIconDefault: FC<{
   className?: string;
   showMenu?: boolean;
   onClick: () => void;
-}> = ({ className, showMenu = true, onClick }) => {
+}> = memo(({ className, showMenu = true, onClick }) => {
   return (
     <HamburgerIconStyle
       className={className}
@@ -86,4 +86,4 @@ export const HamburgerIconDefault: FC<{
       <span className='bar3'></span>
     </HamburgerIconStyle>
   );
-};
+});

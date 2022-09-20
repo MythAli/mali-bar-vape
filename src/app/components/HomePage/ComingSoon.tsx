@@ -1,5 +1,5 @@
 // Main Imports
-import { FC } from 'react';
+import { FC, memo } from 'react';
 import styled from 'styled-components';
 
 /* +++++++++++++++++++++++++++++++++++++++++++
@@ -47,4 +47,4 @@ const Main: FC = () => {
   );
 };
 
-export default Main;
+export default memo(Main);
