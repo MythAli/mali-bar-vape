@@ -6,8 +6,7 @@ import Head from 'next/head';
 import { CSSTransition } from 'react-transition-group';
 import { ThemeProvider } from 'styled-components';
 import { useSelector } from 'react-redux';
-import { CookiesProvider } from 'react-cookie';
-import { useCookies } from 'react-cookie';
+import { CookiesProvider,  useCookies } from 'react-cookie';
 
 // REDUX STORE, SELECTORS, REDUCERS
 import { wrapper } from '../src/store';
@@ -29,15 +28,15 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
   const sliderState = useSelector(selectSliderState);
 
   const [verified, setVerified] = useState(true);
-  const [cookies, setCookie] = useCookies(['date']);
+  // const [cookies, setCookie] = useCookies(['date']);
 
   const transitionRef = useRef(null); /* To get rid of the DomMode error */
   const transitionRef2 = useRef(null);
 
   const verify = () => {
     setVerified(() => true);
-    // window.localStorage.setItem('date', new Date().toString());
-    setCookie('date', new Date().toString(), { path: '/' });
+    window.localStorage.setItem('date', new Date().toString());
+    // setCookie('date', new Date().toString(), { path: '/' });
   };
 
   const theme = {
@@ -49,7 +48,7 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
     let verificationDate;
     if (verificationDateStr) {
       verificationDate = new Date(verificationDateStr);
-      if (+new Date() - +verificationDate > 86400000) {
+      if (+new Date() - +verificationDate > 6000) {
         /* 86400000 = 24hrs */
         setTimeout(() => setVerified(() => false), 100);
       } else {

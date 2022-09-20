@@ -55,7 +55,6 @@ const Wrapper = styled.div.attrs<{ tp: number; tpMedia320: number }>(
     left: 0;
     right: 0;
     bottom: 0;
-    float: none;
     z-index: 100;
     background-color: var(--main-white);
     transform: translateX(0);
@@ -77,7 +76,7 @@ const Wrapper = styled.div.attrs<{ tp: number; tpMedia320: number }>(
   }
 
   @media (min-width: 1000px) {
-    .slide-in-header {
+    .transition-wrapper {
       display: none;
     }
   }
@@ -93,7 +92,11 @@ const Main: FC = () => {
   return (
     <Wrapper tp={slideInHeaderTop} tpMedia320={slideInHeaderMedia320Top}>
       <Header1 className='header-1' hei={header1Height} />
-      <Header2 className='header-2' hei={header2Height} heiMedia320={header2Media320Height} />
+      <Header2
+        className='header-2'
+        hei={header2Height}
+        heiMedia320={header2Media320Height}
+      />
       <Header3
         className='header-3'
         hei={header3Height}
