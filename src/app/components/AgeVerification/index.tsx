@@ -1,5 +1,5 @@
 // MAIN IMPORTS
-import { FC, useState, useEffect, useRef, memo } from 'react';
+import { FC, useRef, memo } from 'react';
 import styled from 'styled-components';
 import Image from 'next/image';
 import { defaultLoader as imageLoader } from '../../utils/imageLoaders';
@@ -142,36 +142,13 @@ const Logo = styled.div`
 /* +++++++++++++++++++++++++++++++++++++++++++
   MAIN COMPONENT
   +++++++++++++++++++++++++++++++++++++++++++ */
-const Main: FC = () => {
-  const [verified, setVerified] = useState(true);
-
+const Main: FC<{
+  verified: boolean;
+  verify: () => void;
+  deny: () => void;
+}> = ({ verified, verify, deny }) => {
   const transitionRef = useRef(null); /* To get rid of the DomMode error */
   const transitionRef2 = useRef(null);
-
-  const verify = () => {
-    setVerified(() => true);
-    window.localStorage.setItem('date', new Date().toString());
-  };
-
-  const deny = () => {
-    window.location.href = 'https://google.com';
-  };
-
-  useEffect(() => {
-    const verificationDateStr = window.localStorage.getItem('date');
-    let verificationDate;
-    if (verificationDateStr) {
-      verificationDate = new Date(verificationDateStr);
-      if (+new Date() - +verificationDate > 86400000) {
-        /* 86400000 = 24hrs */
-        setTimeout(() => setVerified(() => false), 100);
-      } else {
-        return;
-      }
-    } else {
-      return;
-    }
-  });
 
   return (
     <Wrapper>
