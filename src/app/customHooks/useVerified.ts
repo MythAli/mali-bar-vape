@@ -11,7 +11,8 @@ const useVerified: () => [
   const verify = () => {
     setVerified(() => true);
     Cookie.set('verified', 'yes', {
-      expires: new Date(new Date().getTime() + 6000),
+      expires: new Date(new Date().getTime() + 86400000),
+      // 86400000 = 1 day in ms
     });
   };
 
