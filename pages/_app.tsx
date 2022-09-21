@@ -18,10 +18,14 @@ import Footer from '../src/app/components/Layout/Footer';
 // CSS IMPORTS
 import GlobalLayout from '../public/styles/globalLayout';
 
+// CUSTOM HOOKS IMPORTS
+import useVerified from '../src/app/customHooks/useVerified';
+
 /* +++++++++++++++++++++++++++++++++++++++++++
   MAIN COMPONENT
   +++++++++++++++++++++++++++++++++++++++++++ */
 const MyApp = ({ Component, pageProps }: AppProps) => {
+  const [verified, verify, deny] = useVerified();
   const sliderState = useSelector(selectSliderState);
 
   const theme = {
@@ -40,7 +44,7 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
       </Head>
       <ThemeProvider theme={theme}>
         <GlobalLayout>
-          {/* <AgeVerification /> */}
+          <AgeVerification verified={verified} verify={verify} deny={deny} />
           <Header />
           <Component {...pageProps} />
           <Footer />
