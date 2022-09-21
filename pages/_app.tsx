@@ -40,7 +40,7 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
       </Head>
       <ThemeProvider theme={theme}>
         <GlobalLayout>
-          <AgeVerification />
+          {/* <AgeVerification /> */}
           <Header />
           <Component {...pageProps} />
           <Footer />
