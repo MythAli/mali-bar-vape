@@ -9,8 +9,8 @@ import { CSSTransition } from 'react-transition-group';
 import {
   openModalTop,
   closeModalTop,
-  FadeIn,
-  FadeOut,
+  PartialFadeIn,
+  PartialFadeOut,
   animationTimingTop,
 } from '../../../../public/styles/keyframes';
 
@@ -121,11 +121,13 @@ const Wrapper = styled.div`
   }
 
   .cover-open {
-    animation: ${FadeIn} ${`${animationTimingTop.enter}ms`} ease-out forwards;
+    animation: ${PartialFadeIn} ${`${animationTimingTop.enter}ms`} ease-out
+      forwards;
   }
 
   .cover-close {
-    animation: ${FadeOut} ${`${animationTimingTop.enter}ms`} ease-in forwards;
+    animation: ${PartialFadeOut} ${`${animationTimingTop.enter}ms`} ease-in
+      forwards;
   }
 `;
 

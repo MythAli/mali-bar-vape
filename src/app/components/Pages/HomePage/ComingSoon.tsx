@@ -8,7 +8,7 @@ import styled from 'styled-components';
 // COMPONENTS
 const Wrapper = styled.div`
   width: 100%;
-  height: clamp(10rem, 30vw, 18rem);
+  height: clamp(18rem, 30vw, 18rem);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -19,10 +19,10 @@ const Wrapper = styled.div`
   background: rgba(0, 0, 0, 0.5);
 
   h1 {
-    font-family: 'East Sea Dokdo', cursive;
-    font-size: clamp(7.3rem, 28vw, 20rem);
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(2.8rem, 10vw, 18rem);
     width: fit-content;
-    background: -webkit-linear-gradient(
+    /* background: -webkit-linear-gradient(
       180deg,
       var(--main-green, green),
       var(--main-blue, blue),
@@ -32,7 +32,11 @@ const Wrapper = styled.div`
     );
     background-clip: text;
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    -webkit-text-fill-color: transparent; */
+  }
+
+  @media(min-width: 1000px) {
+    top: 25rem;
   }
 `;
 

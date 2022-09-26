@@ -4,7 +4,7 @@ import type { NextPage } from 'next';
 import styled from 'styled-components';
 
 // FUNCTION COMPONENTS IMPORTS
-import HomePage from '../src/app/components/HomePage';
+import HomePage from '../src/app/components/Pages/HomePage';
 
 /* +++++++++++++++++++++++++++++++++++++++++++
   STYLED COMPONENTS
