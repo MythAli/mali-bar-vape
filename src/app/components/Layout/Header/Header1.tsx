@@ -29,7 +29,7 @@ const Wrapper = styled.div.attrs<{ hei: number; heiMediaMin1000: number }>(
   align-items: center;
   width: 100%;
   font-size: clamp(1.42rem, 3.5vw, 1.84rem);
-  font-weight: 800;
+  font-weight: 200;
   padding: 1rem;
   color: var(--nav-1-text-color);
   background-color: var(--nav-1-bg-color);

@@ -21,7 +21,7 @@ const Wrapper = styled.div`
 
   p {
     font-size: 1.8rem;
-    font-weight: 800;
+    font-weight: 200;
     text-align: center;
     margin: 1rem;
   }
