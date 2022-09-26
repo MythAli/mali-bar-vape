@@ -1,6 +1,6 @@
 // MAIN IMPORTS
 import { FC, useRef, memo } from 'react';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import Image from 'next/image';
 import { defaultLoader as imageLoader } from '../../../utils/imageLoaders';
 import { CSSTransition } from 'react-transition-group';
@@ -39,7 +39,16 @@ const ImageDiv = styled.div.attrs<{
   --top-space: ${({ topSpace }) => `${topSpace}rem`};
   --top-space-media-max-320: ${({ topSpaceMediaMax320 }) =>
     `${topSpaceMediaMax320}rem`};
-  position: ${({ index }) => (index === 1 ? 'relative' : 'absolute')};
+  ${({ index }) =>
+    index === 1
+      ? css`
+          position: relative;
+          opacity: 1;
+        `
+      : css`
+          position: absolute;
+          opacity: 0;
+        `}
   top: 0;
   left: 0;
   /* aspect-ratio: 1920/1080; */
@@ -74,7 +83,7 @@ const SliderImage: FC<{
     <CSSTransition
       in={showImage}
       timeout={imageAnimationTiming}
-      mountOnEnter
+      // mountOnEnter
       // unmountOnExit
       classNames={{
         enterActive: 'image-fade-in',
