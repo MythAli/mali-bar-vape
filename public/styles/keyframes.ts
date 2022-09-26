@@ -1,6 +1,9 @@
 // MAIN IMPORTS
 import { keyframes } from 'styled-components';
 
+// TS IMPORTS
+import { AnimationTiming } from '../../src/common/types';
+
 /* +++++++++++++++++++++++++++++++++++++++++++
   NOTES:
   +++++++++++++++++++++++++++++++++++++++++++ */
@@ -59,7 +62,7 @@ export const closeModalTop = keyframes`
     }
 `;
 
-export const animationTimingTop = {
+export const animationTimingTop: AnimationTiming = {
   enter: 800,
   exit: 800,
 };
@@ -67,7 +70,7 @@ export const animationTimingTop = {
 /* +++++++++++++++++++++++++++++++++++++++++++
   AGE VERIFICATION COVER FADING KEYFRAMES
   +++++++++++++++++++++++++++++++++++++++++++ */
-export const FadeIn = keyframes`
+export const PartialFadeIn = keyframes`
     0% {
       opacity: 0;
     }
@@ -76,11 +79,32 @@ export const FadeIn = keyframes`
     }
 `;
 
-export const FadeOut = keyframes`
+export const PartialFadeOut = keyframes`
     0% {
       opacity: 0.5;
     }
     100% {
       opacity: 0;
     }
+`;
+
+/* +++++++++++++++++++++++++++++++++++++++++++
+  IMAGE FADING
+  +++++++++++++++++++++++++++++++++++++++++++ */
+export const FadeIn = keyframes`
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+`;
+
+export const FadeOut = keyframes`
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
 `;

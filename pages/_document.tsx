@@ -28,7 +28,7 @@ export default class MyDocument extends Document {
             crossOrigin='true'
           />
           <link
-            href='https://fonts.googleapis.com/css2?family=Didact+Gothic&family=East+Sea+Dokdo&display=swap'
+            href='https://fonts.googleapis.com/css2?family=Didact+Gothic&family=East+Sea+Dokdo&family=Libre+Baskerville&display=swap'
             rel='stylesheet'
           />
         </Head>

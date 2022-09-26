@@ -6,14 +6,16 @@ import styled, { css } from 'styled-components';
   HAMBURGER ICON
   +++++++++++++++++++++++++++++++++++++++++++ */
 // STYLED COMPONENTS
-const HamburgerIconStyle = styled.div.attrs<{ showMenu: boolean }>(
-  ({ showMenu }) => {
-    return {
-      showMenu,
-    };
-  },
-)<{ showMenu: boolean }>`
-  --icon-height: 2rem;
+const HamburgerIconStyle = styled.div.attrs<{
+  size: number;
+  showMenu: boolean;
+}>(({ size, showMenu }) => {
+  return {
+    size,
+    showMenu,
+  };
+})<{ size: number; showMenu: boolean }>`
+  --icon-height: ${({ size }) => `${size}rem`};
 
   position: relative;
   aspect-ratio: 22 / 20;
@@ -71,12 +73,14 @@ const HamburgerIconStyle = styled.div.attrs<{ showMenu: boolean }>(
 
 // FUNCTION COMPONENT
 export const HamburgerIconDefault: FC<{
+  size?: number;
   className?: string;
   showMenu?: boolean;
   onClick: () => void;
-}> = memo(({ className, showMenu = true, onClick }) => {
+}> = memo(({ size = 2, className, showMenu = true, onClick }) => {
   return (
     <HamburgerIconStyle
+      size={size}
       className={className}
       showMenu={showMenu}
       onClick={onClick}

@@ -20,16 +20,24 @@ import { HamburgerIconDefault as HamburgerIcon } from './UI';
 import { menuItems } from '../../../../static';
 
 /* +++++++++++++++++++++++++++++++++++++++++++
+  GLOBAL SCRIPT
+  +++++++++++++++++++++++++++++++++++++++++++ */
+
+const { data: menuItemsData } = menuItems;
+
+/* +++++++++++++++++++++++++++++++++++++++++++
   STYLED COMPONENTS
   +++++++++++++++++++++++++++++++++++++++++++ */
 
 // COMPONENTS
-const Wrapper = styled.div.attrs<{ hei: number, heiMedia320:number }>(({ hei, heiMedia320 }) => {
-  return {
-    hei,
-    heiMedia320
-  };
-})<{ hei: number, heiMedia320:number }>`
+const Wrapper = styled.div.attrs<{ hei: number; heiMediaMax320: number }>(
+  ({ hei, heiMediaMax320 }) => {
+    return {
+      hei,
+      heiMediaMax320,
+    };
+  },
+)<{ hei: number; heiMediaMax320: number }>`
   position: relative;
   display: flex;
   align-items: center;
@@ -40,6 +48,7 @@ const Wrapper = styled.div.attrs<{ hei: number, heiMedia320:number }>(({ hei, he
   background-color: var(--nav-2-bg-color);
   height: ${({ hei }) => `${hei}rem`};
   max-height: ${({ hei }) => `${hei}rem`};
+  border-bottom: 1px solid rgb(230, 230, 230);
   z-index: 100;
 
   .hamburger-icon {
@@ -56,8 +65,8 @@ const Wrapper = styled.div.attrs<{ hei: number, heiMedia320:number }>(({ hei, he
   @media (max-width: 320px) {
     flex-direction: column;
     justify-content: space-between;
-    height: ${({ heiMedia320 }) => `${heiMedia320}rem`};
-    max-height: ${({ heiMedia320 }) => `${heiMedia320}rem`};
+    height: ${({ heiMediaMax320 }) => `${heiMediaMax320}rem`};
+    max-height: ${({ heiMediaMax320 }) => `${heiMediaMax320}rem`};
   }
 `;
 
@@ -65,7 +74,7 @@ const Logodiv = styled.div`
   display: flex;
   align-items: center;
 
-  span {
+  /* span {
     font-size: 4rem;
     margin-left: 1rem;
     font-family: 'East Sea Dokdo', cursive;
@@ -81,15 +90,16 @@ const Logodiv = styled.div`
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-  }
+  } */
 `;
 
 const Logo = styled.div`
   position: relative;
   margin-left: 1.5rem;
-  aspect-ratio: 708 / 881;
+  /* aspect-ratio: 708 / 881; */
+  aspect-ratio: 980 / 1094;
   /* width: clamp(8rem, 25vw, 12rem); */
-  width: 8rem;
+  width: 6rem;
   cursor: pointer;
 `;
 
@@ -101,7 +111,7 @@ const Menu = styled.div`
     width: 50%;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: space-evenly;
     margin-left: auto;
     margin-right: 2rem;
   }
@@ -183,19 +193,13 @@ const MenuItem = styled.div.attrs<{ count: number }>(({ count }) => {
 `;
 
 /* +++++++++++++++++++++++++++++++++++++++++++
-  GLOBAL SCRIPT
-  +++++++++++++++++++++++++++++++++++++++++++ */
-
-const { data: menuItemsData } = menuItems;
-
-/* +++++++++++++++++++++++++++++++++++++++++++
   MAIN COMPONENT
   +++++++++++++++++++++++++++++++++++++++++++ */
 const Main: FC<{
   className: string;
   hei: number;
-  heiMedia320: number;
-}> = ({ className, hei, heiMedia320 }) => {
+  heiMediaMax320: number;
+}> = ({ className, hei, heiMediaMax320 }) => {
   const showMenu = useSelector(selectSliderState);
   const dispatch = useDispatch();
 
@@ -204,19 +208,19 @@ const Main: FC<{
   };
 
   return (
-    <Wrapper className={className} hei={hei} heiMedia320={heiMedia320}>
+    <Wrapper className={className} hei={hei} heiMediaMax320={heiMediaMax320}>
       <Link href='/'>
         <Logodiv>
           <Logo>
             <Image
               loader={imageLoader}
-              src='logo/main-color.png'
+              src='logo/main-black.png'
               alt='Logo'
               layout='fill'
               sizes='8rem'
             />
           </Logo>
-          <span>Mali Bar</span>
+          {/* <span>Mali Bar</span> */}
         </Logodiv>
       </Link>
       <Menu>
@@ -252,6 +256,7 @@ const Main: FC<{
       </Menu>
       <HamburgerIcon
         className='hamburger-icon'
+        size={2.5}
         showMenu={showMenu}
         onClick={toggleMenuHandler}
       />

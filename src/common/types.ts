@@ -25,7 +25,16 @@ export interface ImageProps {
 }
 
 /* +++++++++++++++++++++++++++++++++++++++++++
+  KEYFRAMES ANIMATION TIMING OBJECT
+  +++++++++++++++++++++++++++++++++++++++++++ */
+
+export interface AnimationTiming {
+  enter: number;
+  exit: number;
+}
+
+/* +++++++++++++++++++++++++++++++++++++++++++
   COMPONENTS
   +++++++++++++++++++++++++++++++++++++++++++ */
 // HomePage/1-MainImageDiv
-export type SliderImageProps = ImageProps & { showImage: boolean };
+export type SliderImageProps = ImageProps & { position: string };

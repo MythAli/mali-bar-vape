@@ -23,13 +23,13 @@ const Wrapper = styled.div`
     font-size: 1.8rem;
     font-weight: 800;
     text-align: center;
-    padding-top: 2rem;
+    margin: 1rem;
   }
 
   @media (min-width: 750px) {
-      flex-direction: row;
-      justify-content: space-around;
-    }
+    flex-direction: row;
+    justify-content: space-around;
+  }
 `;
 
 const Logo = styled.div`

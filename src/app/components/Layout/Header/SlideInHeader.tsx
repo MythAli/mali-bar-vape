@@ -8,6 +8,12 @@ import { IoIosArrowDown } from 'react-icons/io';
 import { menuItems } from '../../../../static';
 
 /* +++++++++++++++++++++++++++++++++++++++++++
+  GLOBAL SCRIPT
+  +++++++++++++++++++++++++++++++++++++++++++ */
+
+const { data: menuItemsData } = menuItems;
+
+/* +++++++++++++++++++++++++++++++++++++++++++
   STYLED COMPONENTS
   +++++++++++++++++++++++++++++++++++++++++++ */
 // COMPONENTS
@@ -92,12 +98,6 @@ const DropDownItem = styled.div.attrs<{ count: number }>(({ count }) => {
     }
   }
 `;
-
-/* +++++++++++++++++++++++++++++++++++++++++++
-  GLOBAL SCRIPT
-  +++++++++++++++++++++++++++++++++++++++++++ */
-
-const { data: menuItemsData } = menuItems;
 
 /* +++++++++++++++++++++++++++++++++++++++++++
   MAIN COMPONENT
