@@ -1,5 +1,5 @@
 // MAIN IMPORTS
-import { keyframes } from 'styled-components';
+import { keyframes, css } from 'styled-components';
 
 // TS IMPORTS
 import { AnimationTiming } from '../../src/common/types';
@@ -8,57 +8,67 @@ import { AnimationTiming } from '../../src/common/types';
   NOTES:
   +++++++++++++++++++++++++++++++++++++++++++ */
 /* When using keythese wiht CSSTransition, define an animation timing object with "enter" and "exit" time props like shown below:
-const modelAnimationTiming = {
+const moduleAnimationTiming = {
   enter: 400,
   exit: 400,
 };
 
-Then pass it to the CSSTransition like this <CSSTransition timeout={animationTiming} />, and use those values in the classes (could be name whatever) "ModalHeaderOpen", "ModalHeaderClosed"
+Then pass it to the CSSTransition like this <CSSTransition timeout={animationTiming} />, and use those values in the classes (could be name whatever) "ModuleHeaderOpen", "ModuleHeaderClosed"
 */
 
 /* +++++++++++++++++++++++++++++++++++++++++++
   SLIDE IN HEADER KEYFRAMES
   +++++++++++++++++++++++++++++++++++++++++++ */
-export const openModalRight = keyframes`
+export const rightModuleOpened = css`
+  transform: translateX(0);
+`;
+export const rightModuleClosed = css`
+  transform: translateX(100vw);
+`;
+export const openModuleRight = keyframes`
     0% {
-      transform: translateX(100vw);
+      ${rightModuleClosed}
     }
     100% {
-      /* transform: translateX(0); */
+      ${rightModuleOpened}
     }
 `;
 
-export const closeModalRight = keyframes`
+export const closeModuleRight = keyframes`
     0% {
-      /* transform: translateX(0); */
+      ${rightModuleOpened}
     }
     100% {
-      transform: translateX(100vw);
+      ${rightModuleClosed}
     }
 `;
 
 /* +++++++++++++++++++++++++++++++++++++++++++
   AGE VERIFICATION KEYFRAMES
   +++++++++++++++++++++++++++++++++++++++++++ */
-export const openModalTop = keyframes`
+export const topModuleOpened = css`
+  transform: translate(-50%, 0);
+  opacity: 1;
+`;
+export const topModuleClosed = css`
+  transform: translate(-50%, -10rem);
+  opacity: 0;
+`;
+export const openModuleTop = keyframes`
     0% {
-      transform: translate(-50%,-10rem);
-      opacity: 0;
+      ${topModuleClosed}
     }
     100% {
-      transform: translate(-50%, 0);
-      opacity: 1;
+      ${topModuleOpened}
     }
 `;
 
-export const closeModalTop = keyframes`
+export const closeModuleTop = keyframes`
     0% {
-      transform: translate(-50%,0);
-      opacity: 1;
+      ${topModuleOpened}
     }
     100% {
-      transform: translate(-50%, -10rem);
-      opacity: 0;
+      ${topModuleClosed}
     }
 `;
 
@@ -70,41 +80,54 @@ export const animationTimingTop: AnimationTiming = {
 /* +++++++++++++++++++++++++++++++++++++++++++
   AGE VERIFICATION COVER FADING KEYFRAMES
   +++++++++++++++++++++++++++++++++++++++++++ */
-export const PartialFadeIn = keyframes`
+export const partiallyFadedIn = css`
+  opacity: 0.5;
+`;
+export const partiallyFadedOut = css`
+  opacity: 0;
+`;
+export const partialFadeIn = keyframes`
     0% {
-      opacity: 0;
+      ${partiallyFadedOut}
     }
     100% {
-      opacity: 0.5;
+      ${partiallyFadedIn}
     }
 `;
 
-export const PartialFadeOut = keyframes`
+export const partialFadeOut = keyframes`
     0% {
-      opacity: 0.5;
+      ${partiallyFadedIn}
     }
     100% {
-      opacity: 0;
+      ${partiallyFadedOut}
     }
 `;
 
 /* +++++++++++++++++++++++++++++++++++++++++++
   IMAGE FADING
   +++++++++++++++++++++++++++++++++++++++++++ */
-export const FadeIn = keyframes`
+export const fadedIn = css`
+  opacity: 1;
+`;
+export const fadedOut = css`
+  opacity: 0;
+`;
+
+export const fadeIn = keyframes`
   0% {
-    opacity: 0;
+    ${fadedOut}
   }
   100% {
-    opacity: 1;
+    ${fadedIn}
   }
 `;
 
-export const FadeOut = keyframes`
+export const fadeOut = keyframes`
   0% {
-    opacity: 1;
+    ${fadedIn}
   }
   100% {
-    opacity: 0;
+    ${fadedOut}
   }
 `;

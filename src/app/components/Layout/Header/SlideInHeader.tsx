@@ -1,5 +1,5 @@
 // MAIN IMPORTS
-import { FC, Fragment, memo } from 'react';
+import { FC, memo } from 'react';
 import Link from 'next/link';
 import styled from 'styled-components';
 import { IoIosArrowDown } from 'react-icons/io';
@@ -45,7 +45,7 @@ const List = styled.div`
     left: 0;
     width: 0rem;
     height: 0.5rem;
-    background-color: var(--main-green, green);
+    background-color: var(--main-lblue, green);
     transition: width 300ms ease-out;
   }
 
@@ -57,7 +57,7 @@ const List = styled.div`
     @media (pointer: fine) {
       height: 0;
       overflow: hidden;
-      transition: height 1000ms ease;
+      transition: height 600ms ease;
     }
     .item-sub-title {
       font-size: 1.4rem;
@@ -66,7 +66,7 @@ const List = styled.div`
       cursor: pointer;
 
       &:hover {
-        background-color: var(--main-green);
+        background-color: var(--main-lblue);
       }
     }
   }
@@ -80,19 +80,19 @@ const DropDownItem = styled.div.attrs<{ count: number }>(({ count }) => {
   @media (hover: hover) and (pointer: fine) {
     .item-title:hover + .menu-dropdown,
     .menu-dropdown:hover {
-      height: ${({ count }) => `${2.8 * count + 1.6}rem`};
+      height: ${({ count }) => `${3.6 * count + 1.8}rem`};
       // 1.6 for spacing the bottom
     }
   }
 
   @media not (poiner: fine) {
     .menu-dropdown {
-      height: ${({ count }) => `${2.8 * count + 1.6}rem`};
+      height: ${({ count }) => `${3.6 * count + 1.8}rem`};
       // 1.6 for spacing the bottom
     }
   }
 
-  .item-sub-title &:hover {
+  &:hover {
     .item-title::after {
       width: 2rem;
     }
@@ -104,34 +104,32 @@ const DropDownItem = styled.div.attrs<{ count: number }>(({ count }) => {
   +++++++++++++++++++++++++++++++++++++++++++ */
 const Main: FC = () => {
   return (
-    <Fragment>
-      <List>
-        {menuItemsData.map((item, i) => {
-          const { label, path } = item;
-          const dropDown = item.hasOwnProperty('children');
-          const length = item.children ? item.children.length : 0;
-          return dropDown ? (
-            <DropDownItem count={length} key={i}>
-              <p className='item-title'>
-                <span>{label}</span>
-                <IoIosArrowDown className='icon' />
-              </p>
-              <div className='menu-dropdown'>
-                {item.children?.map(({ label, path }, i) => (
-                  <Link href={`/${path}`} key={i} passHref>
-                    <a className='item-sub-title'>{label}</a>
-                  </Link>
-                ))}
-              </div>
-            </DropDownItem>
-          ) : (
-            <Link href={`/${path}`} key={i} passHref>
-              <a className='item-title'>{label}</a>
-            </Link>
-          );
-        })}
-      </List>
-    </Fragment>
+    <List>
+      {menuItemsData.map((item, i) => {
+        const { label, path } = item;
+        const dropDown = item.hasOwnProperty('children');
+        const length = item.children ? item.children.length : 0;
+        return dropDown ? (
+          <DropDownItem count={length} key={i}>
+            <p className='item-title'>
+              <span>{label}</span>
+              <IoIosArrowDown className='icon' />
+            </p>
+            <div className='menu-dropdown'>
+              {item.children?.map(({ label, path }, i) => (
+                <Link href={`/${path}`} key={i} passHref>
+                  <a className='item-sub-title'>{label}</a>
+                </Link>
+              ))}
+            </div>
+          </DropDownItem>
+        ) : (
+          <Link href={`/${path}`} key={i} passHref>
+            <a className='item-title'>{label}</a>
+          </Link>
+        );
+      })}
+    </List>
   );
 };
 

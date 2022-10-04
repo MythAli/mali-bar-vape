@@ -7,10 +7,12 @@ import { CSSTransition } from 'react-transition-group';
 
 // CSS IMPORTS
 import {
-  openModalTop,
-  closeModalTop,
-  PartialFadeIn,
-  PartialFadeOut,
+  topModuleOpened,
+  openModuleTop,
+  closeModuleTop,
+  partiallyFadedIn,
+  partialFadeIn,
+  partialFadeOut,
   animationTimingTop,
 } from '../../../../public/styles/keyframes';
 
@@ -35,7 +37,6 @@ const Wrapper = styled.div`
     left: 0;
     right: 0;
     background-color: rgba(0, 0, 0);
-    opacity: 0.5;
     z-index: 1000;
   }
 
@@ -44,7 +45,6 @@ const Wrapper = styled.div`
     position: absolute;
     top: 10rem;
     left: 50%;
-    transform: translateX(-50%);
     text-align: center;
     padding: 1rem;
     background-color: var(--main-white);
@@ -93,7 +93,7 @@ const Wrapper = styled.div`
 
     .no-button {
       background-color: var(--main-white);
-      border: 0.5px solid var(--main-grey);
+      border: 0.5px solid var(--main-lgrey);
     }
 
     @media (min-width: 1000px) {
@@ -110,23 +110,31 @@ const Wrapper = styled.div`
     }
   }
 
+  .age-verification-opened {
+    ${topModuleOpened}
+  }
+
   .age-verification-open {
-    animation: ${openModalTop} ${`${animationTimingTop.enter}ms`} ease-out
+    animation: ${openModuleTop} ${`${animationTimingTop.enter}ms`} ease-out
       forwards;
   }
 
   .age-verification-close {
-    animation: ${closeModalTop} ${`${animationTimingTop.exit}ms`} ease-in
+    animation: ${closeModuleTop} ${`${animationTimingTop.exit}ms`} ease-in
       forwards;
   }
 
+  .cover-opened {
+    ${partiallyFadedIn}
+  }
+
   .cover-open {
-    animation: ${PartialFadeIn} ${`${animationTimingTop.enter}ms`} ease-out
+    animation: ${partialFadeIn} ${`${animationTimingTop.enter}ms`} ease-out
       forwards;
   }
 
   .cover-close {
-    animation: ${PartialFadeOut} ${`${animationTimingTop.enter}ms`} ease-in
+    animation: ${partialFadeOut} ${`${animationTimingTop.enter}ms`} ease-in
       forwards;
   }
 `;
@@ -161,6 +169,7 @@ const Main: FC<{
         unmountOnExit
         classNames={{
           enterActive: 'cover-open',
+          enterDone: 'cover-opened',
           exitActive: 'cover-close',
         }}
         nodeRef={transitionRef}
@@ -174,6 +183,7 @@ const Main: FC<{
         unmountOnExit
         classNames={{
           enterActive: 'age-verification-open',
+          enterDone: 'age-verification-opened',
           exitActive: 'age-verification-close',
         }}
         nodeRef={transitionRef2}

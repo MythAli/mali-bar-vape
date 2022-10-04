@@ -16,6 +16,12 @@ import {
 // FUNCTION COMPONENTS IMPORTS
 import { HamburgerIconDefault as HamburgerIcon } from './UI';
 
+// CSS IMPORTS
+import {
+  header2Height as hei,
+  header2MediaMax320Height as heiMediaMax320,
+} from '.';
+
 // STATIC DATA IMPORTS
 import { menuItems } from '../../../../static';
 
@@ -30,26 +36,17 @@ const { data: menuItemsData } = menuItems;
   +++++++++++++++++++++++++++++++++++++++++++ */
 
 // COMPONENTS
-const Wrapper = styled.div.attrs<{ hei: number; heiMediaMax320: number }>(
-  ({ hei, heiMediaMax320 }) => {
-    return {
-      hei,
-      heiMediaMax320,
-    };
-  },
-)<{ hei: number; heiMediaMax320: number }>`
-  position: relative;
+const Wrapper = styled.div`
   display: flex;
   align-items: center;
   width: 100%;
   font-weight: 800;
   padding: 1rem;
-  color: var(--nav-2-text-color);
-  background-color: var(--nav-2-bg-color);
-  height: ${({ hei }) => `${hei}rem`};
-  max-height: ${({ hei }) => `${hei}rem`};
+  color: var(--main-black);
+  background-color: var(--main-white);
+  height: ${() => `${hei}rem`};
+  max-height: ${() => `${hei}rem`};
   border-bottom: 1px solid rgb(230, 230, 230);
-  z-index: 100;
 
   .hamburger-icon {
     margin-left: auto;
@@ -65,32 +62,9 @@ const Wrapper = styled.div.attrs<{ hei: number; heiMediaMax320: number }>(
   @media (max-width: 320px) {
     flex-direction: column;
     justify-content: space-between;
-    height: ${({ heiMediaMax320 }) => `${heiMediaMax320}rem`};
-    max-height: ${({ heiMediaMax320 }) => `${heiMediaMax320}rem`};
+    height: ${() => `${heiMediaMax320}rem`};
+    max-height: ${() => `${heiMediaMax320}rem`};
   }
-`;
-
-const Logodiv = styled.div`
-  display: flex;
-  align-items: center;
-
-  /* span {
-    font-size: 4rem;
-    margin-left: 1rem;
-    font-family: 'East Sea Dokdo', cursive;
-    width: fit-content;
-    background: -webkit-linear-gradient(
-      180deg,
-      var(--main-green, green),
-      var(--main-blue, blue),
-      var(--main-lblue, cyan),
-      var(--main-yellow, yellow),
-      var(--main-red, red)
-    );
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  } */
 `;
 
 const Logo = styled.div`
@@ -101,6 +75,10 @@ const Logo = styled.div`
   /* width: clamp(8rem, 25vw, 12rem); */
   width: 6rem;
   cursor: pointer;
+
+  @media (max-width: 320px) {
+    margin: 0 auto;
+  }
 `;
 
 const Menu = styled.div`
@@ -113,7 +91,7 @@ const Menu = styled.div`
     align-items: center;
     justify-content: space-evenly;
     margin-left: auto;
-    margin-right: 2rem;
+    margin-right: 10rem;
   }
 `;
 
@@ -128,8 +106,9 @@ const MenuItem = styled.div.attrs<{ count: number }>(({ count }) => {
   position: relative;
   width: 100%;
   height: 100%;
+  text-align: center;
   cursor: pointer;
-  overflow: none;
+  /* overflow: none; */
 
   .menu-link,
   .menu-no-link {
@@ -153,7 +132,7 @@ const MenuItem = styled.div.attrs<{ count: number }>(({ count }) => {
     right: 0;
     overflow: hidden;
     transition: height 1000ms ease;
-    z-index: 90;
+    z-index: 100;
 
     a {
       display: flex;
@@ -161,9 +140,10 @@ const MenuItem = styled.div.attrs<{ count: number }>(({ count }) => {
       align-items: center;
       font-size: 1.4rem;
       padding: 1rem 0;
+      max-height: 3.8rem;
 
       &:hover {
-        background-color: var(--main-green);
+        background-color: var(--main-lblue);
       }
     }
   }
@@ -176,12 +156,12 @@ const MenuItem = styled.div.attrs<{ count: number }>(({ count }) => {
     left: 0;
     width: 0rem;
     height: 0.5rem;
-    background-color: var(--main-green, green);
+    background-color: var(--main-lblue, green);
     transition: width 300ms ease-out;
   }
 
   &:hover {
-    overflow: visible;
+    /* overflow: visible; */
     .menu-dropdown {
       height: ${({ count }) => `${3.8 * count}rem`};
     }
@@ -197,31 +177,26 @@ const MenuItem = styled.div.attrs<{ count: number }>(({ count }) => {
   +++++++++++++++++++++++++++++++++++++++++++ */
 const Main: FC<{
   className: string;
-  hei: number;
-  heiMediaMax320: number;
-}> = ({ className, hei, heiMediaMax320 }) => {
-  const showMenu = useSelector(selectSliderState);
+}> = ({ className }) => {
   const dispatch = useDispatch();
+  const showMenu = useSelector(selectSliderState);
 
   const toggleMenuHandler = (): void => {
     dispatch(setSliderState(!showMenu));
   };
 
   return (
-    <Wrapper className={className} hei={hei} heiMediaMax320={heiMediaMax320}>
+    <Wrapper className={className}>
       <Link href='/'>
-        <Logodiv>
-          <Logo>
-            <Image
-              loader={imageLoader}
-              src='logo/main-black.png'
-              alt='Logo'
-              layout='fill'
-              sizes='8rem'
-            />
-          </Logo>
-          {/* <span>Mali Bar</span> */}
-        </Logodiv>
+        <Logo>
+          <Image
+            loader={imageLoader}
+            src='logo/main-black.png'
+            alt='Logo'
+            layout='fill'
+            sizes='8rem'
+          />
+        </Logo>
       </Link>
       <Menu>
         {menuItemsData.map((item, i) => {

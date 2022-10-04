@@ -10,7 +10,12 @@ import ComingSoon from './ComingSoon';
 import { SliderImageProps, AnimationTiming } from '../../../../common/types';
 
 // CSS IMPORTS
-import { FadeIn, FadeOut } from '../../../../../public/styles/keyframes';
+import {
+  fadedIn,
+  fadedOut,
+  fadeIn,
+  fadeOut,
+} from '../../../../../public/styles/keyframes';
 
 /* +++++++++++++++++++++++++++++++++++++++++++
   GLOBAL SCRIPT
@@ -49,19 +54,19 @@ const Wrapper = styled.div`
   position: relative;
 
   .image-fade-in {
-    animation: ${FadeIn} ${`${imageAnimationTiming.enter}ms`} ease-out forwards;
+    animation: ${fadeIn} ${`${imageAnimationTiming.enter}ms`} ease-out forwards;
   }
 
-  .image-in {
-    opacity: 1;
+  .image-faded-in {
+    ${fadedIn}
   }
 
   .image-fade-out {
-    animation: ${FadeOut} ${`${imageAnimationTiming.exit}ms`} ease-in forwards;
+    animation: ${fadeOut} ${`${imageAnimationTiming.exit}ms`} ease-in forwards;
   }
 
-  .image-out {
-    opacity: 0;
+  .image-faded-out {
+    ${fadedOut}
   }
 `;
 

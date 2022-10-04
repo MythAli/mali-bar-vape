@@ -1,5 +1,5 @@
 /* +++++++++++++++++++++++++++++++++++++++++++
-  GLOBAL MODELS
+  GLOBAL MODULES
   +++++++++++++++++++++++++++++++++++++++++++ */
 // LINK ELEMENTS
 export type LinkElementsProps = {
@@ -8,7 +8,7 @@ export type LinkElementsProps = {
 };
 
 /* +++++++++++++++++++++++++++++++++++++++++++
-  CUSTOM HOOKS MODELS 
+  CUSTOM HOOKS MODULES 
   +++++++++++++++++++++++++++++++++++++++++++ */
 // utils/useWindowSize
 export interface WindowSize {

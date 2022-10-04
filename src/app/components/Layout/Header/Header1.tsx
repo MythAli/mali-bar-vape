@@ -3,6 +3,12 @@ import React, { FC, memo } from 'react';
 import Link from 'next/link';
 import styled from 'styled-components';
 
+// CSS IMPORTS
+import {
+  header1Height as hei,
+  header1MediaMin1000Height as heiMediaMin1000,
+} from '.';
+
 // STATIC DATA IMPORTS
 import { secondaryMenuItems } from '../../../../static';
 
@@ -15,14 +21,8 @@ const { data } = secondaryMenuItems;
   STYLED COMPONENTS
   +++++++++++++++++++++++++++++++++++++++++++ */
 // COMPONENTS
-const Wrapper = styled.div.attrs<{ hei: number; heiMediaMin1000: number }>(
-  ({ hei, heiMediaMin1000 }) => {
-    return {
-      hei,
-      heiMediaMin1000,
-    };
-  },
-)<{ hei: number; heiMediaMin1000: number }>`
+const Wrapper = styled.div`
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
@@ -31,10 +31,10 @@ const Wrapper = styled.div.attrs<{ hei: number; heiMediaMin1000: number }>(
   font-size: clamp(1.42rem, 3.5vw, 1.84rem);
   font-weight: 200;
   padding: 1rem;
-  color: var(--nav-1-text-color);
-  background-color: var(--nav-1-bg-color);
-  height: ${({ hei }) => `${hei}rem`};
-  max-height: ${({ hei }) => `${hei}rem`};
+  color: var(--main-white);
+  background-color: var(--main-black);
+  height: ${() => `${hei}rem`};
+  max-height: ${() => `${hei}rem`};
   z-index: 100;
 
   .warning {
@@ -50,11 +50,10 @@ const Wrapper = styled.div.attrs<{ hei: number; heiMediaMin1000: number }>(
       border-bottom: 1px solid var(--main-white);
       transition: color 150ms ease-out, border-color 150ms ease-out;
       cursor: pointer;
-      z-index: 1;
 
       :hover {
-        color: var(--main-green);
-        border-color: var(--main-green);
+        color: var(--main-lblue);
+        border-color: var(--main-lblue);
       }
     }
   }
@@ -62,7 +61,7 @@ const Wrapper = styled.div.attrs<{ hei: number; heiMediaMin1000: number }>(
   @media (min-width: 1000px) {
     flex-direction: row;
     justify-content: space-around;
-    height: ${({ heiMediaMin1000 }) => `${heiMediaMin1000}rem`};
+    height: ${() => `${heiMediaMin1000}rem`};
     max-height: 6rem;
 
     .nav-items-div {
@@ -74,13 +73,9 @@ const Wrapper = styled.div.attrs<{ hei: number; heiMediaMin1000: number }>(
 /* +++++++++++++++++++++++++++++++++++++++++++
   MAIN COMPONENT
   +++++++++++++++++++++++++++++++++++++++++++ */
-const Main: FC<{ className: string; hei: number; heiMediaMin1000: number }> = ({
-  className,
-  hei,
-  heiMediaMin1000,
-}) => {
+const Main: FC<{ className: string }> = ({ className }) => {
   return (
-    <Wrapper className={className} hei={hei} heiMediaMin1000={heiMediaMin1000}>
+    <Wrapper className={className}>
       <p className='warning'>
         WARNING: This product contains nicotine. Nicotine is an addictive
         chemical.
