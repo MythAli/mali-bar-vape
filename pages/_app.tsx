@@ -1,5 +1,5 @@
 // MAIN IMPORTS
-import { Fragment } from 'react';
+import React, { Fragment } from 'react';
 import 'regenerator-runtime/runtime';
 import { AppProps } from 'next/app';
 import Head from 'next/head';
@@ -10,7 +10,7 @@ import { useSelector } from 'react-redux';
 import { wrapper } from '../src/store';
 import { selectSliderState } from '../src/store/sliderSlice';
 
-// FC IMPORTS
+// FUNCTION COMPONENTS IMPORTS
 import AgeVerification from '../src/app/components/AgeVerification';
 import Header from '../src/app/components/Layout/Header';
 import Footer from '../src/app/components/Layout/Footer';

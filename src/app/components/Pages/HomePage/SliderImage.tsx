@@ -20,25 +20,11 @@ import {
   +++++++++++++++++++++++++++++++++++++++++++ */
 const ImageDiv = styled.div.attrs<{
   index: number;
-  topSpace: number;
-  topSpaceMediaMin1000: number;
-  topSpaceMediaMax320: number;
-}>(({ index, topSpace, topSpaceMediaMin1000, topSpaceMediaMax320 }) => ({
+}>(({ index }) => ({
   index,
-  topSpace,
-  topSpaceMediaMin1000,
-  topSpaceMediaMax320,
 }))<{
   index: number;
-  topSpace: number;
-  topSpaceMediaMin1000: number;
-  topSpaceMediaMax320: number;
 }>`
-  --top-space-media-min-1000: ${({ topSpaceMediaMin1000 }) =>
-    `${topSpaceMediaMin1000}rem`};
-  --top-space: ${({ topSpace }) => `${topSpace}rem`};
-  --top-space-media-max-320: ${({ topSpaceMediaMax320 }) =>
-    `${topSpaceMediaMax320}rem`};
   ${({ index }) =>
     index === 1
       ? css`
@@ -52,17 +38,17 @@ const ImageDiv = styled.div.attrs<{
   top: 0;
   left: 0;
   /* aspect-ratio: 1920/1080; */
-  height: calc(100vh - var(--top-space));
+  height: ${({}) => `calc(100vh - ${topSpace * 10}px)`};
+  min-height: 800px;
   width: 100vw;
-  cursor: pointer;
 
   @media (min-width: 1000px) {
-    height: calc(100vh - var(--top-space-media-min-1000));
+    height: ${({}) => `calc(100vh - ${topSpaceMediaMin1000 * 10}px)`};
     /* height: 100vh; */
   }
 
   @media (max-width: 320px) {
-    height: calc(100vh - var(--top-space-media-max-320));
+    height: ${({}) => `calc(100vh - ${topSpaceMediaMax320 * 10}px)`};
   }
 `;
 
@@ -87,19 +73,13 @@ const SliderImage: FC<{
       // unmountOnExit
       classNames={{
         enterActive: 'image-fade-in',
-        enterDone: 'image-in',
+        enterDone: 'image-faded-in',
         exitActive: 'image-fade-out',
-        exitDone: 'image-out',
+        exitDone: 'image-faded-out',
       }}
       nodeRef={transitionRef}
     >
-      <ImageDiv
-        index={index}
-        topSpace={topSpace}
-        topSpaceMediaMin1000={topSpaceMediaMin1000}
-        topSpaceMediaMax320={topSpaceMediaMax320}
-        ref={transitionRef}
-      >
+      <ImageDiv index={index} ref={transitionRef}>
         <Image
           loader={imageLoader}
           src={src}

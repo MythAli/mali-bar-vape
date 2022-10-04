@@ -1,6 +1,10 @@
+// MAIN IMPORTS
 import { useState, useEffect } from 'react';
 import Cookie from 'js-cookie';
 
+/* +++++++++++++++++++++++++++++++++++++++++++
+  MAIN HOOK FUNCTION
+  +++++++++++++++++++++++++++++++++++++++++++ */
 const useVerified: () => [
   verified: boolean,
   verify: () => void,

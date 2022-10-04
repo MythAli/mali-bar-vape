@@ -14,7 +14,10 @@ const HamburgerIconStyle = styled.div.attrs<{
     size,
     showMenu,
   };
-})<{ size: number; showMenu: boolean }>`
+})<{
+  size: number;
+  showMenu: boolean;
+}>`
   --icon-height: ${({ size }) => `${size}rem`};
 
   position: relative;
@@ -28,7 +31,7 @@ const HamburgerIconStyle = styled.div.attrs<{
     --half-ih: calc(var(--icon-height) / 2);
     --half-ih-n: calc(-1 * var(--icon-height) / 2);
 
-    background-color: var(--nav-2-text-color);
+    background-color: var(--main-black);
     height: 10%;
     width: 100%;
     border-radius: 0.125rem;

@@ -24,7 +24,7 @@ const Wrapper = styled.div`
     width: fit-content;
     /* background: -webkit-linear-gradient(
       180deg,
-      var(--main-green, green),
+      var(--main-lblue, green),
       var(--main-blue, blue),
       var(--main-lblue, cyan),
       var(--main-yellow, yellow),
@@ -35,7 +35,7 @@ const Wrapper = styled.div`
     -webkit-text-fill-color: transparent; */
   }
 
-  @media(min-width: 1000px) {
+  @media (min-width: 1000px) {
     top: 25rem;
   }
 `;
