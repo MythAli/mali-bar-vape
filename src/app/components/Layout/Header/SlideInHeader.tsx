@@ -3,6 +3,10 @@ import { FC, memo } from 'react';
 import Link from 'next/link';
 import styled from 'styled-components';
 import { IoIosArrowDown } from 'react-icons/io';
+import { useDispatch } from 'react-redux';
+
+// SLIDER STATE REDUCER
+import { setSliderState } from '../../../../store/sliderSlice';
 
 // STATIC DATA IMPORTS
 import { menuItems } from '../../../../static';
@@ -103,6 +107,12 @@ const DropDownItem = styled.div.attrs<{ count: number }>(({ count }) => {
   MAIN COMPONENT
   +++++++++++++++++++++++++++++++++++++++++++ */
 const Main: FC = () => {
+  const dispatch = useDispatch();
+
+  const closeMenuHandler = (): void => {
+    dispatch(setSliderState(false));
+  };
+
   return (
     <List>
       {menuItemsData.map((item, i) => {
@@ -118,14 +128,18 @@ const Main: FC = () => {
             <div className='menu-dropdown'>
               {item.children?.map(({ label, path }, i) => (
                 <Link href={`/${path}`} key={i} passHref>
-                  <a className='item-sub-title'>{label}</a>
+                  <a className='item-sub-title' onClick={closeMenuHandler}>
+                    {label}
+                  </a>
                 </Link>
               ))}
             </div>
           </DropDownItem>
         ) : (
           <Link href={`/${path}`} key={i} passHref>
-            <a className='item-title'>{label}</a>
+            <a className='item-title' onClick={closeMenuHandler}>
+              {label}
+            </a>
           </Link>
         );
       })}

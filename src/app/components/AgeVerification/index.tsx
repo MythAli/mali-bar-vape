@@ -5,14 +5,14 @@ import Image from 'next/image';
 import { defaultLoader as imageLoader } from '../../utils/imageLoaders';
 import { CSSTransition } from 'react-transition-group';
 
+// FUNCTION COMPONENTS IMPORTS
+import Cover from '../UI/functionComponents/ShadeCover';
+
 // CSS IMPORTS
 import {
   topModuleOpened,
   openModuleTop,
   closeModuleTop,
-  partiallyFadedIn,
-  partialFadeIn,
-  partialFadeOut,
   animationTimingTop,
 } from '../../../../public/styles/keyframes';
 
@@ -21,25 +21,6 @@ import {
   +++++++++++++++++++++++++++++++++++++++++++ */
 // COMPONENTS
 const Wrapper = styled.div`
-  /* position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 1050; */
-
-  .cover {
-    width: 100vw;
-    height: 100vh;
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background-color: rgba(0, 0, 0);
-    z-index: 1000;
-  }
-
   .wrapper-div {
     width: 85%;
     position: absolute;
@@ -123,20 +104,6 @@ const Wrapper = styled.div`
     animation: ${closeModuleTop} ${`${animationTimingTop.exit}ms`} ease-in
       forwards;
   }
-
-  .cover-opened {
-    ${partiallyFadedIn}
-  }
-
-  .cover-open {
-    animation: ${partialFadeIn} ${`${animationTimingTop.enter}ms`} ease-out
-      forwards;
-  }
-
-  .cover-close {
-    animation: ${partialFadeOut} ${`${animationTimingTop.enter}ms`} ease-in
-      forwards;
-  }
 `;
 
 const Logo = styled.div`
@@ -157,25 +124,15 @@ const Main: FC<{
   verify: () => void;
   deny: () => void;
 }> = ({ verified, verify, deny }) => {
-  const transitionRef = useRef(null); /* To get rid of the DomMode error */
-  const transitionRef2 = useRef(null);
+  const transitionRef = useRef(null);
 
   return (
     <Wrapper>
-      <CSSTransition
-        in={!verified}
-        timeout={animationTimingTop}
-        mountOnEnter
-        unmountOnExit
-        classNames={{
-          enterActive: 'cover-open',
-          enterDone: 'cover-opened',
-          exitActive: 'cover-close',
-        }}
-        nodeRef={transitionRef}
-      >
-        <div className='cover' ref={transitionRef} />
-      </CSSTransition>
+      <Cover
+        show={!verified}
+        animationTiming={animationTimingTop}
+        zIndex={1000}
+      />
       <CSSTransition
         in={!verified}
         timeout={animationTimingTop}
@@ -186,9 +143,9 @@ const Main: FC<{
           enterDone: 'age-verification-opened',
           exitActive: 'age-verification-close',
         }}
-        nodeRef={transitionRef2}
+        nodeRef={transitionRef}
       >
-        <div className='wrapper-div' ref={transitionRef2}>
+        <div className='wrapper-div' ref={transitionRef}>
           <p className='alert-title'>Please Verify Your Age</p>
           <Logo>
             <Image
