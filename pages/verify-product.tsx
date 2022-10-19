@@ -136,7 +136,7 @@ const Main: NextPage = () => {
     // If a value was inputed
     else {
       try {
-        const URL = `http://ck.fw-12365.com/ashx/SecurityQueryApi.ashx`;
+        const URL = `https://ck.fw-12365.com/ashx/SecurityQueryApi.ashx`;
         const KEY = 'tc201805051108';
         const response = await fetch(
           `${URL}?Key=${KEY}&FWCode=${code}&Lang=en-gb`,
