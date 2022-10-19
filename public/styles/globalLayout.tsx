@@ -2,6 +2,10 @@
 import { FC, Fragment } from 'react';
 import { createGlobalStyle } from 'styled-components';
 
+// +++++++++++++++++++++++++++++++++++++++++++
+// STYLING IS FOR WIDTH > 200px. ANYTHING UNDER THAT IS NOT GUARANTEED TO LOOK RIGHT.
+// +++++++++++++++++++++++++++++++++++++++++++
+
 /* +++++++++++++++++++++++++++++++++++++++++++
   Creating Global Style
   +++++++++++++++++++++++++++++++++++++++++++ */
@@ -42,7 +46,11 @@ a {
   --main-grey: hsl(0, 0%, 6.6%);
   --main-lgrey: hsl(0, 0% , 90%);
 
+  --success-green: hsl(119, 78%, 36%);
+
   --warning-red: darkred;
+
+  --error-red: hsl(358, 97%, 52%);
 }
 `;
 

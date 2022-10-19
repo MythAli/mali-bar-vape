@@ -14,7 +14,7 @@ import {
 } from '../../../../store/sliderSlice';
 
 // FUNCTION COMPONENTS IMPORTS
-import { HamburgerIconDefault as HamburgerIcon } from './UI';
+import { HamburgerIconDefault as HamburgerIcon } from '../../UI/functionComponents/HamburgerIcon';
 
 // CSS IMPORTS
 import {
