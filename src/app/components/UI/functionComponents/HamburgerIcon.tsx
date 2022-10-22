@@ -18,11 +18,14 @@ const HamburgerIconStyle = styled.div.attrs<{
   size: number;
   showMenu: boolean;
 }>`
+  --asp-ratio: 22 / 20;
   --icon-height: ${({ size }) => `${size}rem`};
 
   position: relative;
-  aspect-ratio: 22 / 20;
+  aspect-ratio: var(--asp-ratio);
   height: var(--icon-height);
+  width: calc((var(--icon-height)) * (var(--asp-ratio)));
+  // Width above is for browsers that don't support aspect ratio
   cursor: pointer;
 
   .bar1,

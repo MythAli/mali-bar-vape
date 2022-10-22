@@ -107,12 +107,16 @@ const Wrapper = styled.div`
 `;
 
 const Logo = styled.div`
+  --asp-ratio: 490 / 547;
+
   margin: auto;
   margin-top: 1rem;
   position: relative;
-  aspect-ratio: 490 / 547;
-  /* width: clamp(8rem, 25vw, 12rem); */
+  aspect-ratio: var(--asp-ratio);
   width: 8rem;
+  height: calc(
+    8rem / (var(--asp-ratio))
+  ); // For browsers that don't support aspect ratio
   margin-bottom: 1rem;
 `;
 
@@ -153,7 +157,7 @@ const Main: FC<{
               src='logo/main-black.png'
               alt='Logo'
               layout='fill'
-              sizes='6rem'
+              sizes='8rem'
             />
           </Logo>
           <p className='alert-message-1'>

@@ -68,12 +68,15 @@ const Wrapper = styled.div`
 `;
 
 const Logo = styled.div`
+  --asp-ratio: 980 / 1094;
+
   position: relative;
   margin-left: 1.5rem;
-  /* aspect-ratio: 708 / 881; */
-  aspect-ratio: 980 / 1094;
-  /* width: clamp(8rem, 25vw, 12rem); */
+  aspect-ratio: var(--asp-ratio);
   width: 6rem;
+  height: calc(
+    6rem / (var(--asp-ratio))
+  ); // For browsers that don't support aspect ratio
   cursor: pointer;
 
   @media (max-width: 320px) {
@@ -194,7 +197,7 @@ const Main: FC<{
             src='logo/main-black.png'
             alt='Logo'
             layout='fill'
-            sizes='8rem'
+            sizes='6rem'
           />
         </Logo>
       </Link>
