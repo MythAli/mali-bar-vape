@@ -33,10 +33,14 @@ const Wrapper = styled.div`
 `;
 
 const Logo = styled.div`
+  --asp-ratio: 490 / 547;
+
   position: relative;
-  aspect-ratio: 490 / 547;
-  /* width: clamp(8rem, 25vw, 12rem); */
+  aspect-ratio: var(--asp-ratio);
   width: 6rem;
+  height: calc(
+    6rem / (var(--asp-ratio))
+  ); // For browsers that don't support aspect ratio
   margin-bottom: 1rem;
 `;
 
