@@ -8,7 +8,7 @@ import React, {
   SyntheticEvent,
 } from 'react';
 import styled from 'styled-components';
-// import IntlTelInput from 'react-intl-tel-input';
+import IntlTelInput from 'react-intl-tel-input';
 import { getDataSet } from 'iso3166-2-db';
 
 // STYLED COMPONENTS IMPORTS
@@ -24,7 +24,7 @@ import {
   CountryRegionData,
 } from '../../../../common/types';
 import { MainRes as RequestRes } from '../../../../../pages/api/send-email';
-// import { CountryData } from 'react-intl-tel-input';
+import { CountryData } from 'react-intl-tel-input';
 
 // CSS IMPORTS
 import 'react-intl-tel-input/dist/main.css';
@@ -221,34 +221,34 @@ const Main: FC<{ source: string }> = ({ source }) => {
   const [phoneValue, setPhoneValue] = useState<string>('');
   const [formattedPhoneValue, setFormattedPhoneValue] = useState<string>('');
 
-  // const phoneValueChangeHandler = (
-  //   isValid: boolean,
-  //   value: string,
-  //   _: CountryData,
-  //   fullNumber: string,
-  // ) => {
-  //   setPhoneValue(() => value);
-  //   setFormattedPhoneValue(() => fullNumber);
-  //   setPhoneValid(() => [isValid, 'Invalid phone number']);
-  // };
+  const phoneValueChangeHandler = (
+    isValid: boolean,
+    value: string,
+    _: CountryData,
+    fullNumber: string,
+  ) => {
+    setPhoneValue(() => value);
+    setFormattedPhoneValue(() => fullNumber);
+    setPhoneValid(() => [isValid, 'Invalid phone number']);
+  };
 
-  // const phoneValueBlurHandler = (
-  //   isValid: boolean,
-  //   _: string,
-  //   selectedCountryData: CountryData,
-  // ) => {
-  //   if (isValid) {
-  //     const country = selectedCountryData.name || '';
-  //     if (
-  //       countries.indexOf(country) !== -1 &&
-  //       countryRef.current &&
-  //       stateRef.current
-  //     ) {
-  //       countryRef.current.value = country;
-  //       setRegions(() => countryRegions[country]);
-  //     }
-  //   }
-  // };
+  const phoneValueBlurHandler = (
+    isValid: boolean,
+    _: string,
+    selectedCountryData: CountryData,
+  ) => {
+    if (isValid) {
+      const country = selectedCountryData.name || '';
+      if (
+        countries.indexOf(country) !== -1 &&
+        countryRef.current &&
+        stateRef.current
+      ) {
+        countryRef.current.value = country;
+        setRegions(() => countryRegions[country]);
+      }
+    }
+  };
 
   // Regions state handling
   const [regions, setRegions] = useState<string[]>(
@@ -268,7 +268,7 @@ const Main: FC<{ source: string }> = ({ source }) => {
   // Input fields refs
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
-  // const phoneRef = useRef<IntlTelInput>(null);
+  const phoneRef = useRef<IntlTelInput>(null);
   const companyNameRef = useRef<HTMLInputElement>(null);
   const streetLine1Ref = useRef<HTMLInputElement>(null);
   const streetLine2Ref = useRef<HTMLInputElement>(null);
@@ -352,9 +352,9 @@ const Main: FC<{ source: string }> = ({ source }) => {
     const requirementsValue = requirements ? requirements.value : '';
 
     // Setting needed values
-    // const allowedPhoneNumberLength =
-    //   phoneRef.current &&
-    //   phoneRef.current.state.placeholder.replace(/\D/g, '').length;
+    const allowedPhoneNumberLength =
+      phoneRef.current &&
+      phoneRef.current.state.placeholder.replace(/\D/g, '').length;
 
     const address = `${streetLine1Value} ${
       streetLine2Value ? ',' + streetLine2Value : ''
@@ -376,13 +376,13 @@ const Main: FC<{ source: string }> = ({ source }) => {
       setIsLoading(() => false);
     }
     // Validate phone number
-    // else if (phoneValue.length !== allowedPhoneNumberLength) {
-    //   setPhoneValid(() => [
-    //     false,
-    //     `Phone number must be ${allowedPhoneNumberLength} numbers long!`,
-    //   ]);
-    //   setIsLoading(() => false);
-    // }
+    else if (phoneValue.length !== allowedPhoneNumberLength) {
+      setPhoneValid(() => [
+        false,
+        `Phone number must be ${allowedPhoneNumberLength} numbers long!`,
+      ]);
+      setIsLoading(() => false);
+    }
     // Validate zipcode
     else if (isNaN(+zipcodeValue)) {
       setZipcodeValid(() => [false, `Zipcode must be a number`]);
@@ -501,7 +501,7 @@ const Main: FC<{ source: string }> = ({ source }) => {
           </div>
           {!emailValid[0] && <p className='invalid-popup'>{emailValid[1]}</p>}
         </div>
-        {/* <div className='input-div phone-div'>
+        <div className='input-div phone-div'>
           <div className='input-inner-div phone-inner-div'>
             <label htmlFor='phone'>Phone</label>
             <IntlTelInput
@@ -514,7 +514,7 @@ const Main: FC<{ source: string }> = ({ source }) => {
             />
           </div>
           {!phoneValid[0] && <p className='invalid-popup'>{phoneValid[1]}</p>}
-        </div> */}
+        </div>
         <div className='input-div company-name-div'>
           <div className='input-inner-div company-name-inner-div'>
             <label htmlFor='company-name'>Company Name</label>
