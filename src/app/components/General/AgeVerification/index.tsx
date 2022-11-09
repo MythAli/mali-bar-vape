@@ -2,11 +2,11 @@
 import { FC, useRef, memo } from 'react';
 import styled from 'styled-components';
 import Image from 'next/image';
-import { defaultLoader as imageLoader } from '../../utils/imageLoaders';
+import { defaultLoader as imageLoader } from '../../../utils/imageLoaders';
 import { CSSTransition } from 'react-transition-group';
 
 // FUNCTION COMPONENTS IMPORTS
-import Cover from '../UI/functionComponents/ShadeCover';
+import Cover from '../../UI/functionComponents/ShadeCover';
 
 // CSS IMPORTS
 import {
@@ -14,7 +14,7 @@ import {
   openModuleTop,
   closeModuleTop,
   animationTimingTop,
-} from '../../../../public/styles/keyframes';
+} from '../../../../../public/styles/keyframes';
 
 /* +++++++++++++++++++++++++++++++++++++++++++
   STYLED COMPONENTS
@@ -114,9 +114,8 @@ const Logo = styled.div`
   position: relative;
   aspect-ratio: var(--asp-ratio);
   width: 8rem;
-  height: calc(
-    8rem / (var(--asp-ratio))
-  ); // For browsers that don't support aspect ratio
+  height: calc(8rem / (var(--asp-ratio)));
+  // For browsers that don't support aspect ratio
   margin-bottom: 1rem;
 `;
 

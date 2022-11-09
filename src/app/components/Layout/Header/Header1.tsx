@@ -2,20 +2,24 @@
 import React, { FC, memo } from 'react';
 import Link from 'next/link';
 import styled from 'styled-components';
+import { useDispatch } from 'react-redux';
+
+// SLIDER STATE REDUCER
+import { setSliderState } from '../../../../store/sliderSlice';
 
 // CSS IMPORTS
 import {
-  header1Height as hei,
-  header1MediaMin1000Height as heiMediaMin1000,
+  HEADER_1_HEIGHT as HEI,
+  HEADER_1_MEDIA_MIN_1000_HEIGHT as HEI_MEDIA_MIN_1000,
 } from '.';
 
 // STATIC DATA IMPORTS
-import { secondaryMenuItems } from '../../../../static';
+import { SECONDARY_MENU_ITEMS } from '../../../../static';
 
 /* +++++++++++++++++++++++++++++++++++++++++++
   GLOBAL SCRIPT
   +++++++++++++++++++++++++++++++++++++++++++ */
-const { data } = secondaryMenuItems;
+const { data: DATA } = SECONDARY_MENU_ITEMS;
 
 /* +++++++++++++++++++++++++++++++++++++++++++
   STYLED COMPONENTS
@@ -33,8 +37,8 @@ const Wrapper = styled.div`
   padding: 1rem;
   color: var(--main-white);
   background-color: var(--main-black);
-  height: ${() => `${hei}rem`};
-  max-height: ${() => `${hei}rem`};
+  height: ${() => `${HEI}rem`};
+  max-height: ${() => `${HEI}rem`};
   z-index: 100;
 
   .warning {
@@ -52,8 +56,8 @@ const Wrapper = styled.div`
       cursor: pointer;
 
       :hover {
-        color: var(--main-lblue);
-        border-color: var(--main-lblue);
+        color: var(--main-hover);
+        border-color: var(--main-hover);
       }
     }
   }
@@ -61,7 +65,7 @@ const Wrapper = styled.div`
   @media (min-width: 1000px) {
     flex-direction: row;
     justify-content: space-around;
-    height: ${() => `${heiMediaMin1000}rem`};
+    height: ${() => `${HEI_MEDIA_MIN_1000}rem`};
     max-height: 6rem;
 
     .nav-items-div {
@@ -74,6 +78,12 @@ const Wrapper = styled.div`
   MAIN COMPONENT
   +++++++++++++++++++++++++++++++++++++++++++ */
 const Main: FC<{ className: string }> = ({ className }) => {
+  const dispatch = useDispatch();
+
+  const closeMenuHandler = (): void => {
+    dispatch(setSliderState(false));
+  };
+
   return (
     <Wrapper className={className}>
       <p className='warning'>
@@ -81,9 +91,11 @@ const Main: FC<{ className: string }> = ({ className }) => {
         chemical.
       </p>
       <div className='nav-items-div'>
-        {data.map(({ label, path }, i) => (
+        {DATA.map(({ label, path }, i) => (
           <Link href={`/${path}`} key={i} passHref>
-            <a className='nav-item'>{label}</a>
+            <a className='nav-item' onClick={closeMenuHandler}>
+              {label}
+            </a>
           </Link>
         ))}
       </div>

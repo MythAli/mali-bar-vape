@@ -3,11 +3,14 @@ import 'regenerator-runtime/runtime';
 import type { NextPage } from 'next';
 import styled from 'styled-components';
 
+// STYLED COMPONENTS IMPORTS
+import TMWrapper from '../src/app/components/UI/styledComponents/TopMarginedWrapper';
+
 /* +++++++++++++++++++++++++++++++++++++++++++
   STYLED COMPONENTS
   +++++++++++++++++++++++++++++++++++++++++++ */
 // COMPONENTS
-const Wrapper = styled.div`
+const Wrapper = styled(TMWrapper)`
   h1 {
     font-size: 5rem;
     text-align: center;

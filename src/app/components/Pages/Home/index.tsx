@@ -20,31 +20,29 @@ import {
 /* +++++++++++++++++++++++++++++++++++++++++++
   GLOBAL SCRIPT
   +++++++++++++++++++++++++++++++++++++++++++ */
-const imageAnimationTiming: AnimationTiming = { enter: 1000, exit: 1000 };
+const NUMBER_OF_IMAGES = 9;
+const IMAGE_ANIMATION_TIMING: AnimationTiming = { enter: 200, exit: 200 };
 
 const images: SliderImageProps[] = [];
 
-for (let i = 1; i <= 12; i++) {
+for (let i = 1; i <= NUMBER_OF_IMAGES; i++) {
   const image = {
-    src: `homePage/${i}.jpeg`,
+    src: `homePage/${i}.jpg`,
     alt: 'Store Picture',
     position: '',
   };
   images.push(image);
 }
 
-images[0].position = '33% 24%';
-images[1].position = '31% 30%';
-images[2].position = '52% 30%';
-images[3].position = '74% 50%';
-images[4].position = '74% 50%';
-images[5].position = '50% 45%';
-images[6].position = '40% 53%';
-images[7].position = '35% 35%';
-images[8].position = '40% 50%';
-images[9].position = '23% 50%';
-images[10].position = '77% 50%';
-images[11].position = '47% 37%';
+images[0].position = '73% 30%';
+images[1].position = '37% 55%';
+images[2].position = '56% 50%';
+images[3].position = '70% 57%';
+images[4].position = '57% 60%';
+images[5].position = '40% 50%';
+images[6].position = '50% 45%';
+images[7].position = '35% 30%';
+images[8].position = '77% 60%';
 
 /* +++++++++++++++++++++++++++++++++++++++++++
   STYLED COMPONENTS
@@ -54,7 +52,8 @@ const Wrapper = styled.div`
   position: relative;
 
   .image-fade-in {
-    animation: ${fadeIn} ${`${imageAnimationTiming.enter}ms`} ease-out forwards;
+    animation: ${fadeIn} ${`${IMAGE_ANIMATION_TIMING.enter}ms`} ease-out
+      forwards;
   }
 
   .image-faded-in {
@@ -62,7 +61,7 @@ const Wrapper = styled.div`
   }
 
   .image-fade-out {
-    animation: ${fadeOut} ${`${imageAnimationTiming.exit}ms`} ease-in forwards;
+    animation: ${fadeOut} ${`${IMAGE_ANIMATION_TIMING.exit}ms`} ease-in forwards;
   }
 
   .image-faded-out {
@@ -78,7 +77,7 @@ const Main: FC = () => {
 
   useEffect(() => {
     const slideInterval = setInterval(() => {
-      setImageID(imageID => (imageID < 12 ? imageID + 1 : 1));
+      setImageID(imageID => (imageID < NUMBER_OF_IMAGES ? imageID + 1 : 1));
     }, 5000);
 
     return () => clearInterval(slideInterval);
@@ -92,10 +91,9 @@ const Main: FC = () => {
           key={i}
           index={i + 1}
           showImage={imageID === i + 1}
-          imageAnimationTiming={imageAnimationTiming}
+          imageAnimationTiming={IMAGE_ANIMATION_TIMING}
         />
       ))}
-      <ComingSoon />
     </Wrapper>
   );
 };
