@@ -1,12 +1,5 @@
 // MAIN IMPORTS
-import React, {
-  FC,
-  useRef,
-  useState,
-  useCallback,
-  memo,
-  SyntheticEvent,
-} from 'react';
+import React, { FC, useRef, useState, memo, SyntheticEvent } from 'react';
 import styled from 'styled-components';
 import IntlTelInput from 'react-intl-tel-input';
 import { getDataSet } from 'iso3166-2-db';
