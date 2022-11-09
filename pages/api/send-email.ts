@@ -10,7 +10,9 @@ import { EmailReqData, DBWriteReqData } from '../../src/common/types';
   GLOBAL SCRIPT
   +++++++++++++++++++++++++++++++++++++++++++ */
 const ADMIN_DOMAIN = process.env.SENDGRID_ADMIN_DOMAIN || '';
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || '';
+// TODO: Change back
+// const ADMIN_EMAIL = process.env.ADMIN_EMAIL || '';
+const ADMIN_EMAIL = 'thedarkshadow_14@hotmail.com';
 
 // HANDLING API KEY
 let apiKeyError = '';
