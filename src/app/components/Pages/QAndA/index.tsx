@@ -53,15 +53,23 @@ const Wrapper = styled.div`
     .answer-div {
       flex-direction: row;
       justify-content: start;
+      align-items: start;
     }
 
     .question-div {
       margin-bottom: 1rem;
     }
 
+    .question,
+    .answer {
+      width: 6%;
+      text-align: start;
+    }
+
     .question-value,
     .answer-value {
       margin-left: 5rem;
+      text-align: start;
     }
   }
 
