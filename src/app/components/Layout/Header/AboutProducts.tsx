@@ -11,9 +11,9 @@ import { AnimationTiming, ImageProps } from '../../../../common/types';
 
 // CSS IMPORTS
 import {
-  headersTotalHeight,
-  headersTotalHeightMediaMax320,
-  headersTotalHeightMediaMin1000,
+  HEADERS_TOTAL_HEIGHT,
+  HEADERS_TOTAL_HEIGHT_MEDIA_MAX_320,
+  HEADERS_TOTAL_HEIGHT_MEDIA_MIN_1000,
 } from '.';
 
 import {
@@ -27,11 +27,11 @@ import {
   GLOBAL SCRIPT
   +++++++++++++++++++++++++++++++++++++++++++ */
 // ANIMATION TIMINGS
-const aboutProductsAnimationTiming: AnimationTiming = {
+const ABOUT_PRODUCTS_ANIMATION_TIMING: AnimationTiming = {
   enter: 500,
   exit: 500,
 };
-const imageAnimationTiming: AnimationTiming = { enter: 1000, exit: 1000 };
+const IMAGE_ANIMATION_TIMING: AnimationTiming = { enter: 1000, exit: 1000 };
 
 const NUMBER_OF_IMAGES = 2;
 const images: ImageProps[] = [];
@@ -48,16 +48,16 @@ for (let i = 1; i <= NUMBER_OF_IMAGES; i++) {
   +++++++++++++++++++++++++++++++++++++++++++ */
 // COMPONENTS
 const Wrapper = styled.div`
-  --about-products-height: ${() => `calc(100vh - ${headersTotalHeight}rem)`};
+  --about-products-height: ${() => `calc(100vh - ${HEADERS_TOTAL_HEIGHT}rem)`};
 
   @media (max-width: 320px) {
     --about-products-height: ${() =>
-      `calc(100vh - ${headersTotalHeightMediaMax320}rem)`};
+      `calc(100vh - ${HEADERS_TOTAL_HEIGHT_MEDIA_MAX_320}rem)`};
   }
 
   @media (min-width: 1000px) {
     --about-products-height: ${() =>
-      `calc(100vh - ${headersTotalHeightMediaMin1000}rem)`};
+      `calc(100vh - ${HEADERS_TOTAL_HEIGHT_MEDIA_MIN_1000}rem)`};
   }
 
   @keyframes openAboutProducts {
@@ -83,17 +83,18 @@ const Wrapper = styled.div`
   }
 
   .about-products-open {
-    animation: openAboutProducts ${`${aboutProductsAnimationTiming.enter}ms`}
+    animation: openAboutProducts ${`${ABOUT_PRODUCTS_ANIMATION_TIMING.enter}ms`}
       ease-out forwards;
   }
 
   .about-products-close {
-    animation: closeAboutProducts ${`${aboutProductsAnimationTiming.exit}ms`}
+    animation: closeAboutProducts ${`${ABOUT_PRODUCTS_ANIMATION_TIMING.exit}ms`}
       ease-in forwards;
   }
 
   .image-fade-in {
-    animation: ${fadeIn} ${`${imageAnimationTiming.enter}ms`} ease-out forwards;
+    animation: ${fadeIn} ${`${IMAGE_ANIMATION_TIMING.enter}ms`} ease-out
+      forwards;
   }
 
   .image-faded-in {
@@ -101,7 +102,7 @@ const Wrapper = styled.div`
   }
 
   .image-fade-out {
-    animation: ${fadeOut} ${`${imageAnimationTiming.exit}ms`} ease-in forwards;
+    animation: ${fadeOut} ${`${IMAGE_ANIMATION_TIMING.exit}ms`} ease-in forwards;
   }
 
   .image-faded-out {
@@ -113,21 +114,21 @@ const Wrapper = styled.div`
     justify-content: center;
     align-items: center;
     position: absolute;
-    top: ${() => `${headersTotalHeight}rem`};
+    top: ${() => `${HEADERS_TOTAL_HEIGHT}rem`};
     right: 0;
     background-color: rgba(0, 0, 0, 0.8);
     width: 100%;
     height: var(--about-products-height);
-    min-height: 80rem;
+    /* min-height: 80rem; */
     transform-origin: top right;
     z-index: 50;
 
     @media (max-width: 320px) {
-      top: ${() => `${headersTotalHeightMediaMax320}rem`};
+      top: ${() => `${HEADERS_TOTAL_HEIGHT_MEDIA_MAX_320}rem`};
     }
 
     @media (min-width: 1000px) {
-      top: ${() => `${headersTotalHeightMediaMin1000}rem`};
+      top: ${() => `${HEADERS_TOTAL_HEIGHT_MEDIA_MIN_1000}rem`};
     }
 
     @media (max-width: 1056px) {
@@ -145,7 +146,7 @@ const AboutProductsButton = styled.button.attrs<{ aboutProducts: boolean }>(
   },
 )<{ aboutProducts: boolean }>`
   position: absolute;
-  top: ${() => `${headersTotalHeight}rem`};
+  top: ${() => `${HEADERS_TOTAL_HEIGHT}rem`};
   right: 0;
   width: 8rem;
   height: 8rem;
@@ -164,8 +165,8 @@ const AboutProductsButton = styled.button.attrs<{ aboutProducts: boolean }>(
   cursor: pointer;
   color: var(--main-white);
   transition: color 200ms ease,
-    border-color ${`${aboutProductsAnimationTiming.enter}ms`} ease,
-    background-color ${`${aboutProductsAnimationTiming.enter}ms`} ease;
+    border-color ${`${ABOUT_PRODUCTS_ANIMATION_TIMING.enter}ms`} ease,
+    background-color ${`${ABOUT_PRODUCTS_ANIMATION_TIMING.enter}ms`} ease;
   z-index: 51;
 
   &:hover {
@@ -173,11 +174,11 @@ const AboutProductsButton = styled.button.attrs<{ aboutProducts: boolean }>(
   }
 
   @media (max-width: 320px) {
-    top: ${() => `${headersTotalHeightMediaMax320}rem`};
+    top: ${() => `${HEADERS_TOTAL_HEIGHT_MEDIA_MAX_320}rem`};
   }
 
   @media (min-width: 1000px) {
-    top: ${() => `${headersTotalHeightMediaMin1000}rem`};
+    top: ${() => `${HEADERS_TOTAL_HEIGHT_MEDIA_MIN_1000}rem`};
   }
 `;
 
@@ -277,7 +278,7 @@ const ImageDiv: FC<{
   return (
     <CSSTransition
       in={num === imageID}
-      timeout={imageAnimationTiming}
+      timeout={IMAGE_ANIMATION_TIMING}
       // mountOnEnter
       // unmountOnExit
       classNames={{
@@ -350,7 +351,7 @@ const Main: FC = () => {
       </AboutProductsButton>
       <CSSTransition
         in={aboutProducts}
-        timeout={aboutProductsAnimationTiming}
+        timeout={ABOUT_PRODUCTS_ANIMATION_TIMING}
         mountOnEnter
         unmountOnExit
         classNames={{

@@ -1,10 +1,11 @@
 // TS TYPES IMPORTS
 import type { LinkElementsProps } from './common/types';
+import { QAndA } from './app/components/Pages/QAndA';
 
 /* +++++++++++++++++++++++++++++++++++++++++++
   MENU ITEMS
   +++++++++++++++++++++++++++++++++++++++++++ */
-export const menuItems: {
+export const MENU_ITEMS: {
   category: LinkElementsProps;
   data: (LinkElementsProps & { children?: LinkElementsProps[] })[];
 } = {
@@ -37,14 +38,63 @@ export const menuItems: {
   SECONDARY MENU ITEMS
   +++++++++++++++++++++++++++++++++++++++++++ */
 
-export const secondaryMenuItems: {
+export const SECONDARY_MENU_ITEMS: {
   category: LinkElementsProps;
   data: LinkElementsProps[];
 } = {
   category: { label: 'Secondary Menu', path: '' },
   data: [
     { label: 'About', path: 'about' },
-    { label: 'Contact', path: 'contact' },
+    { label: 'Contact', path: 'contact-us' },
     { label: 'Licenses', path: 'licenses' },
+  ],
+};
+
+/* +++++++++++++++++++++++++++++++++++++++++++
+  Q & A
+  +++++++++++++++++++++++++++++++++++++++++++ */
+export const EMAIL = 'malibarvape@gmail.com';
+
+export const Q_AND_A: QAndA[] = [
+  {
+    question: 'How Can I Become Your Wholesaler',
+    answer: `Please use the contact page or email us at ${EMAIL}`,
+  },
+  {
+    question: 'What is Your Wholesale Pricing',
+    answer: `Please use the contact page or email us at ${EMAIL}`,
+  },
+  {
+    question: 'How Can I Purchase Your Products',
+    answer:
+      'Please use the contact page and someone will get back to you as soon as possible',
+  },
+  {
+    question: 'Can I Get More Information to Promote Your Products',
+    answer: `Please email ${EMAIL} and we will provide you with variety of marketing materials`,
+  },
+];
+
+/* +++++++++++++++++++++++++++++++++++++++++++
+  SOCIAL MEDIA LINKS
+  +++++++++++++++++++++++++++++++++++++++++++ */
+export const socailMediaLinks: {
+  category: LinkElementsProps;
+  data: LinkElementsProps[];
+} = {
+  category: {
+    label: 'Links',
+    path: 'https:/',
+  },
+  data: [
+    {
+      label: 'fb',
+      path: '/www.facebook.com/profile.php?id=100086595256449',
+    },
+
+    {
+      label: 'in',
+      path: '/www.instagram.com/malibar.official',
+    },
   ],
 };
