@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@babel/core": "^7.20.2",
     "@reduxjs/toolkit": "^1.8.5",
     "@sendgrid/mail": "^7.7.0",
     "aws-sdk": "^2.1243.0",
