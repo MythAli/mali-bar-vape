@@ -7,7 +7,6 @@ import generateRowId from '../../../src/utils/generate_id';
 // TS IMPORTS:
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { DBWriteReqData, TableNames } from '../../../src/common/types';
-import { MainRes as PartRes } from './delete';
 
 /* +++++++++++++++++++++++++++++++++++++++++++
   GLOBAL SCRIPT
@@ -37,6 +36,13 @@ export const awsInit = () => {
 };
 
 const docClient = awsInit();
+
+// HANDLERS MAIN RETURN
+export interface PartRes {
+  error?: string;
+  message: string;
+  statusCode: number | null;
+}
 
 // EDITTING MAINRES
 interface MainRes extends PartRes {

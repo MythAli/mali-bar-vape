@@ -4,7 +4,7 @@ import { awsInit } from './write';
 // TS IMPORTS:
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { DBReadReqData, TableNames } from '../../../src/common/types';
-import { MainRes as PartRes } from './delete';
+import { PartRes } from './write';
 
 /* +++++++++++++++++++++++++++++++++++++++++++
   GLOBAL SCRIPT
