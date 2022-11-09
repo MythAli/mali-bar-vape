@@ -9,13 +9,13 @@ import { useDispatch } from 'react-redux';
 import { setSliderState } from '../../../../store/sliderSlice';
 
 // STATIC DATA IMPORTS
-import { menuItems } from '../../../../static';
+import { MENU_ITEMS } from '../../../../static';
 
 /* +++++++++++++++++++++++++++++++++++++++++++
   GLOBAL SCRIPT
   +++++++++++++++++++++++++++++++++++++++++++ */
 
-const { data: menuItemsData } = menuItems;
+const { data: MENU_ITEMS_DATA } = MENU_ITEMS;
 
 /* +++++++++++++++++++++++++++++++++++++++++++
   STYLED COMPONENTS
@@ -49,7 +49,7 @@ const List = styled.div`
     left: 0;
     width: 0rem;
     height: 0.5rem;
-    background-color: var(--main-lblue, green);
+    background-color: var(--main-hover);
     transition: width 300ms ease-out;
   }
 
@@ -70,7 +70,7 @@ const List = styled.div`
       cursor: pointer;
 
       &:hover {
-        background-color: var(--main-lblue);
+        background-color: var(--main-hover);
       }
     }
   }
@@ -115,7 +115,7 @@ const Main: FC = () => {
 
   return (
     <List>
-      {menuItemsData.map((item, i) => {
+      {MENU_ITEMS_DATA.map((item, i) => {
         const { label, path } = item;
         const dropDown = item.hasOwnProperty('children');
         const length = item.children ? item.children.length : 0;

@@ -18,18 +18,18 @@ import { HamburgerIconDefault as HamburgerIcon } from '../../UI/functionComponen
 
 // CSS IMPORTS
 import {
-  header2Height as hei,
-  header2MediaMax320Height as heiMediaMax320,
+  HEADER_2_HEIGHT as HEI,
+  HEADER_2_MEDIA_MAX_320_HEIGHT as HEI_MEDIA_MAX_320,
 } from '.';
 
 // STATIC DATA IMPORTS
-import { menuItems } from '../../../../static';
+import { MENU_ITEMS } from '../../../../static';
 
 /* +++++++++++++++++++++++++++++++++++++++++++
   GLOBAL SCRIPT
   +++++++++++++++++++++++++++++++++++++++++++ */
 
-const { data: menuItemsData } = menuItems;
+const { data: MENU_ITEMS_DATA } = MENU_ITEMS;
 
 /* +++++++++++++++++++++++++++++++++++++++++++
   STYLED COMPONENTS
@@ -44,8 +44,8 @@ const Wrapper = styled.div`
   padding: 1rem;
   color: var(--main-black);
   background-color: var(--main-white);
-  height: ${() => `${hei}rem`};
-  max-height: ${() => `${hei}rem`};
+  height: ${() => `${HEI}rem`};
+  max-height: ${() => `${HEI}rem`};
   border-bottom: 1px solid rgb(230, 230, 230);
 
   .hamburger-icon {
@@ -62,8 +62,8 @@ const Wrapper = styled.div`
   @media (max-width: 320px) {
     flex-direction: column;
     justify-content: space-between;
-    height: ${() => `${heiMediaMax320}rem`};
-    max-height: ${() => `${heiMediaMax320}rem`};
+    height: ${() => `${HEI_MEDIA_MAX_320}rem`};
+    max-height: ${() => `${HEI_MEDIA_MAX_320}rem`};
   }
 `;
 
@@ -74,9 +74,8 @@ const Logo = styled.div`
   margin-left: 1.5rem;
   aspect-ratio: var(--asp-ratio);
   width: 6rem;
-  height: calc(
-    6rem / (var(--asp-ratio))
-  ); // For browsers that don't support aspect ratio
+  height: calc(6rem / (var(--asp-ratio)));
+  // For browsers that don't support aspect ratio
   cursor: pointer;
 
   @media (max-width: 320px) {
@@ -146,7 +145,7 @@ const MenuItem = styled.div.attrs<{ count: number }>(({ count }) => {
       max-height: 3.8rem;
 
       &:hover {
-        background-color: var(--main-lblue);
+        background-color: var(--main-hover);
       }
     }
   }
@@ -159,7 +158,7 @@ const MenuItem = styled.div.attrs<{ count: number }>(({ count }) => {
     left: 0;
     width: 0rem;
     height: 0.5rem;
-    background-color: var(--main-lblue, green);
+    background-color: var(--main-hover);
     transition: width 300ms ease-out;
   }
 
@@ -202,7 +201,7 @@ const Main: FC<{
         </Logo>
       </Link>
       <Menu>
-        {menuItemsData.map((item, i) => {
+        {MENU_ITEMS_DATA.map((item, i) => {
           const { label, path } = item;
           const dropDown = item.hasOwnProperty('children');
           const length = item.children ? item.children.length : 0;

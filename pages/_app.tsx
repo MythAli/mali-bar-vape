@@ -1,6 +1,6 @@
 // MAIN IMPORTS
-import React, { Fragment } from 'react';
 import 'regenerator-runtime/runtime';
+import { Fragment } from 'react';
 import { AppProps } from 'next/app';
 import Head from 'next/head';
 import { ThemeProvider } from 'styled-components';
@@ -11,7 +11,7 @@ import { wrapper } from '../src/store';
 import { selectSliderState } from '../src/store/sliderSlice';
 
 // FUNCTION COMPONENTS IMPORTS
-import AgeVerification from '../src/app/components/AgeVerification';
+import AgeVerification from '../src/app/components/General/AgeVerification';
 import Header from '../src/app/components/Layout/Header';
 import Footer from '../src/app/components/Layout/Footer';
 

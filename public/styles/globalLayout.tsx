@@ -46,6 +46,8 @@ a {
   --main-grey: hsl(0, 0%, 6.6%);
   --main-lgrey: hsl(0, 0% , 90%);
 
+  --main-hover: var(--main-lblue);
+
   --success-green: hsl(119, 78%, 36%);
 
   --warning-red: darkred;
