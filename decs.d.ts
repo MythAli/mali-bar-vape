@@ -1,0 +1,1 @@
+declare module "iso3166-2-db"

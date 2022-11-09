@@ -36,3 +36,10 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+
+# Local Images (Images in Prod will come from S3 bucket)
+public/images
+
+# TODO: To be possibly removed later:
+pages/api/db-calls/delete.ts
+pages/api/db-calls/update.ts

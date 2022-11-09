@@ -30,18 +30,18 @@ import {
   GLOBAL SCRIPT
   +++++++++++++++++++++++++++++++++++++++++++ */
 // CSS SIZES
-export const header1Height = 12; /* rem */
-export const header1MediaMin1000Height = 6; /* rem */
-export const header2Height = 10; /* rem */
-export const header2MediaMax320Height = 18; /* rem */
-export const headersTotalHeight = header1Height + header2Height;
-export const headersTotalHeightMediaMin1000 =
-  header1MediaMin1000Height + header2Height;
-export const headersTotalHeightMediaMax320 =
-  header1Height + header2MediaMax320Height;
+export const HEADER_1_HEIGHT = 12; /* rem */
+export const HEADER_1_MEDIA_MIN_1000_HEIGHT = 6; /* rem */
+export const HEADER_2_HEIGHT = 10; /* rem */
+export const HEADER_2_MEDIA_MAX_320_HEIGHT = 18; /* rem */
+export const HEADERS_TOTAL_HEIGHT = HEADER_1_HEIGHT + HEADER_2_HEIGHT;
+export const HEADERS_TOTAL_HEIGHT_MEDIA_MIN_1000 =
+  HEADER_1_MEDIA_MIN_1000_HEIGHT + HEADER_2_HEIGHT;
+export const HEADERS_TOTAL_HEIGHT_MEDIA_MAX_320 =
+  HEADER_1_HEIGHT + HEADER_2_MEDIA_MAX_320_HEIGHT;
 
 // ANIMATION TIMINGS
-const slideinHeaderAnimationTiming: AnimationTiming = {
+const SLIDEIN_HEADER_ANIMATION_TIMING: AnimationTiming = {
   enter: 400,
   exit: 400,
 };
@@ -61,12 +61,12 @@ const Wrapper = styled.div.attrs<{
 }>`
   position: relative;
   width: 100%;
-  height: ${() => `${headersTotalHeight}rem`};
+  height: ${() => `${HEADERS_TOTAL_HEIGHT}rem`};
   z-index: 50;
 
   .fixed-div {
     position: ${({ scrollY }) =>
-      scrollY >= header1Height * 10 ? 'fixed' : 'relative'};
+      scrollY >= HEADER_1_HEIGHT * 10 ? 'fixed' : 'relative'};
     top: 0;
     width: 100%;
     z-index: 100;
@@ -84,25 +84,25 @@ const Wrapper = styled.div.attrs<{
     }
 
     .slidein-header-open {
-      animation: ${openModuleRight} ${`${slideinHeaderAnimationTiming.enter}ms`}
-        ease-out forwards;
+      animation: ${openModuleRight}
+        ${`${SLIDEIN_HEADER_ANIMATION_TIMING.enter}ms`} ease-out forwards;
     }
 
     .slidein-header-close {
-      animation: ${closeModuleRight} ${`${slideinHeaderAnimationTiming.exit}ms`}
-        ease-in forwards;
+      animation: ${closeModuleRight}
+        ${`${SLIDEIN_HEADER_ANIMATION_TIMING.exit}ms`} ease-in forwards;
     }
   }
 
   @media (max-width: 320px) {
-    height: ${() => `${headersTotalHeightMediaMax320}rem`};
+    height: ${() => `${HEADERS_TOTAL_HEIGHT_MEDIA_MAX_320}rem`};
   }
 
   @media (min-width: 1000px) {
-    height: ${() => `${headersTotalHeightMediaMin1000}rem`};
+    height: ${() => `${HEADERS_TOTAL_HEIGHT_MEDIA_MIN_1000}rem`};
     .fixed-div {
       position: ${({ scrollY }) =>
-        scrollY >= header1MediaMin1000Height * 10 ? 'fixed' : 'relative'};
+        scrollY >= HEADER_1_MEDIA_MIN_1000_HEIGHT * 10 ? 'fixed' : 'relative'};
       .transition-wrapper {
         display: none;
       }
@@ -127,7 +127,7 @@ const Main: FC = () => {
         <Header2 className='header-2' />
         <CSSTransition
           in={showMenu}
-          timeout={slideinHeaderAnimationTiming}
+          timeout={SLIDEIN_HEADER_ANIMATION_TIMING}
           mountOnEnter
           unmountOnExit
           classNames={{

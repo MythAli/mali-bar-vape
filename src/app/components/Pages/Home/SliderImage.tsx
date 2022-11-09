@@ -10,9 +10,9 @@ import { SliderImageProps, AnimationTiming } from '../../../../common/types';
 
 // CSS IMPORTS:
 import {
-  headersTotalHeightMediaMin1000 as topSpaceMediaMin1000,
-  headersTotalHeight as topSpace,
-  headersTotalHeightMediaMax320 as topSpaceMediaMax320,
+  HEADERS_TOTAL_HEIGHT_MEDIA_MIN_1000 as TOP_SPACE_MEDIA_MIN_1000,
+  HEADERS_TOTAL_HEIGHT as TOP_SPACE,
+  HEADERS_TOTAL_HEIGHT_MEDIA_MAX_320 as TOP_SPACE_MEDIA_MAX_320,
 } from '../../Layout/Header';
 
 /* +++++++++++++++++++++++++++++++++++++++++++
@@ -38,17 +38,17 @@ const ImageDiv = styled.div.attrs<{
   top: 0;
   left: 0;
   /* aspect-ratio: 1920/1080; */
-  height: ${({}) => `calc(100vh - ${topSpace * 10}px)`};
+  height: ${({}) => `calc(100vh - ${TOP_SPACE * 10}px)`};
   min-height: 800px;
   width: 100vw;
 
   @media (min-width: 1000px) {
-    height: ${({}) => `calc(100vh - ${topSpaceMediaMin1000 * 10}px)`};
+    height: ${({}) => `calc(100vh - ${TOP_SPACE_MEDIA_MIN_1000 * 10}px)`};
     /* height: 100vh; */
   }
 
   @media (max-width: 320px) {
-    height: ${({}) => `calc(100vh - ${topSpaceMediaMax320 * 10}px)`};
+    height: ${({}) => `calc(100vh - ${TOP_SPACE_MEDIA_MAX_320 * 10}px)`};
   }
 `;
 

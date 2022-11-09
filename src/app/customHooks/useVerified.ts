@@ -3,6 +3,12 @@ import { useState, useEffect } from 'react';
 import Cookie from 'js-cookie';
 
 /* +++++++++++++++++++++++++++++++++++++++++++
+  GLOBAL SCRIPT
+  +++++++++++++++++++++++++++++++++++++++++++ */
+const EXPIRATION_TIME = 86400000;
+// 86400000 = 1 day in ms
+
+/* +++++++++++++++++++++++++++++++++++++++++++
   MAIN HOOK FUNCTION
   +++++++++++++++++++++++++++++++++++++++++++ */
 const useVerified: () => [
@@ -15,8 +21,7 @@ const useVerified: () => [
   const verify = () => {
     setVerified(() => true);
     Cookie.set('verified', 'yes', {
-      expires: new Date(new Date().getTime() + 86400000),
-      // 86400000 = 1 day in ms
+      expires: new Date(new Date().getTime() + EXPIRATION_TIME),
     });
   };
 
