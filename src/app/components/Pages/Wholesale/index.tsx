@@ -308,7 +308,7 @@ const Main: FC<{ source: string }> = ({ source }) => {
     [true, ''],
   );
 
-  const formSubmitHandler = useCallback(async (e: SyntheticEvent) => {
+  const formSubmitHandler = async (e: SyntheticEvent) => {
     e.preventDefault();
 
     // Resetting on submit
@@ -444,7 +444,7 @@ const Main: FC<{ source: string }> = ({ source }) => {
 
       setIsLoading(() => false);
     }
-  }, []);
+  };
 
   let content = <p></p>;
 
