@@ -89,7 +89,7 @@ export const socailMediaLinks: {
   data: [
     {
       label: 'fb',
-      path: '/www.facebook.com/profile.php?id=100086595256449',
+      path: '/www.facebook.com/profile.php?id=100087581262509',
     },
 
     {
