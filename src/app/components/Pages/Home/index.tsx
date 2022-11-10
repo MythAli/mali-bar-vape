@@ -21,7 +21,7 @@ import {
   GLOBAL SCRIPT
   +++++++++++++++++++++++++++++++++++++++++++ */
 const NUMBER_OF_IMAGES = 9;
-const IMAGE_ANIMATION_TIMING: AnimationTiming = { enter: 200, exit: 200 };
+const IMAGE_ANIMATION_TIMING: AnimationTiming = { enter: 1000, exit: 1000 };
 
 const images: SliderImageProps[] = [];
 
